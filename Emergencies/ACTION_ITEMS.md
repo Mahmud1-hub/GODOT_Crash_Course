@@ -13,7 +13,7 @@
 | | Item | Due | Guided suggestion |
 |---|---|---|---|
 | 🔴 | **Read the syllabus** | before Sat 5 Dec | `SyllabusandOutline/Syllabus.pdf`. Read at least *The programme at a glance*, *How this course teaches*, *Evaluation* and *Module 1* (about 25 pages). Skim the rest. Questions or changes → tell Claude **before** Week 1. |
-| 🟡 | **Get a pixel-art editor** | Thu 10 Dec (W1) | **Aseprite** (about $20, recommended) or **Pixelorama** (free). Week 1 Thursday uses it. |
+| 🟡 | **Get a pixel-art editor** | Thu 10 Dec (W1) | **Pixelorama** (free, the primary editor: https://pixelorama.org) or **Aseprite** (about $20, paid, optional). Week 1 Thursday uses it. |
 | 🟡 | **Get the 3 recommended books** (decided 2026-11-29: paid is fine) | W2 (Pixel Logic), W4 (Theory of Fun), W20 (Art of Game Design) | Titles and where to buy are in `Book_listings/Books.md`. Have each one by the week it starts. |
 | 🟡 | **Open Godot once + run `check.bat`** | before Sat 5 Dec | `Engine/Godot_v4.7.2-stable_win64.exe` → Scan `Projects` → open **M01 Harvest Rush**. Then double-click `Projects/M01_Foundations/check.bat`: you should see Stage 1 "NOT YET" with hints. That's correct, and Stage 1 is your first task on Sunday. |
 | 🟢 | Try one practice session log | before Sat 5 Dec | Double-click **`Sessions/new_log.bat`** (it creates today's log with date and start time and opens Notepad), write 3 lines, then say "session done". It's a dry run and not counted. |

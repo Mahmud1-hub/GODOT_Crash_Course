@@ -5,7 +5,7 @@ description: "Change course content (weeks, plans, resources, grading text) in t
 
 # Course rebuild
 
-1. **Edit only the data:** `tools/course_builder/course_data.py` (M1–M2), `course_data_m3_m5.py`, `course_data_m6_m8.py` (plans), `resources_data.py` (resources, via resource-guardian when new links are involved), `build.py` (layout or policy text such as grading).
+1. **Edit only the data:** `tools/course_builder/course_data.py` (M1–M2), `course_data_m3_m5.py`, `course_data_m6_m8.py` (plans), `resources_data.py` (resources, via resource-guardian when new links are involved), `roles_data.py` (Primary/Supplement/Reference per topic; every scheduled resource needs a role or the build stops), `build.py` (layout or policy text such as grading).
    - Plan entry: `(day, minutes, STRATEGY, resource_id or None, "text")`. Days must sum to **Sat/Sun 210, Mon–Fri 60**. Strategies: READ SKIM WATCH CODE REBUILD BUILD DRILL DESIGN PLAY ART WRITE EVAL EXAM.
    - Keep resource IDs stable; never hand-edit the generated outputs.
 2. **Validate + build:** `python -I tools/course_builder/build.py --pdf`. It must print `OK: 59 weeks …` and both `pdf:` lines. Fix every validation message.

@@ -30,6 +30,7 @@ from course_data import START, DAYS, DAY_BUDGET, STRATEGIES, MODULES as M12, BUF
 from course_data_m3_m5 import M3, M4, M5, BUFFER_2  # noqa: E402
 from course_data_m6_m8 import M6, M7, M8, BUFFER_3, GAP_1, GAP_2, FINAL  # noqa: E402
 from resources_data import RES, REVIEWED_NOT_USED  # noqa: E402
+from roles_data import ROLES, ROLE_INFO  # noqa: E402
 
 REPO = "https://github.com/Mahmud1-hub/GODOT_Crash_Course"
 BLOB = REPO + "/blob/main/"
@@ -61,7 +62,71 @@ def build_sequence():
             w["eval_no"] = k
             w["plan"] = [(d, m, s, r, (f"**Weekly evaluation {k}**: {w['eval_focus']}. Quiz + practical micro-task + reflection."
                                         if s == "EVAL" else t)) for (d, m, s, r, t) in w["plan"]]
+    # one display order everywhere (Sat → Fri, stable inside a day), and a stable key for roles_data
+    counters = {}
+    for w in seq:
+        w["plan"] = sorted(w["plan"], key=lambda e: DAYS.index(e[0]) if e[0] in DAYS else 99)
+        if w["module"]:
+            w["key"] = f"{w['module']}.{w['mweek']}"
+        else:
+            counters[w["kind"]] = counters.get(w["kind"], 0) + 1
+            w["key"] = {"buffer": "B", "gap": "G", "final": "F"}[w["kind"]] + str(counters[w["kind"]])
     return seq
+
+
+ROLE_FIELDS = {"P": "primary", "S": "supplement", "R": "reference"}
+
+
+def is_paid(rid):
+    return RES[rid]["cost"] != "Free"
+
+
+def assign_roles(seq):
+    """Attach roles_data.ROLES to the weeks: w['groups'] (topic → items in role order) and
+    w['roles'][i] = (role code, topic) for every plan entry i. Returns (problems, notes)."""
+    problems, notes = [], []
+    keys = {w["key"] for w in seq}
+    problems += [f"roles: unknown week key {k}" for k in ROLES if k not in keys]
+    for w in seq:
+        w["groups"], w["roles"] = [], [None] * len(w["plan"])
+        tag = f"W{w['n']} ({w['key']})"
+        for g in ROLES.get(w["key"], []):
+            items = OrderedDict()
+            for code, field in ROLE_FIELDS.items():
+                for entry in g[field]:
+                    rid, _, day = entry.partition("@")
+                    if rid not in RES:
+                        problems.append(f"{tag} '{g['topic']}': unknown resource {rid}")
+                        continue
+                    if day and day not in DAYS:
+                        problems.append(f"{tag} '{g['topic']}': bad day in {entry}")
+                        continue
+                    idx = [i for i, e in enumerate(w["plan"]) if e[3] == rid and (not day or e[0] == day)]
+                    if day and not idx:
+                        problems.append(f"{tag} '{g['topic']}': {rid} is not scheduled on {day}")
+                    if code == "P" and not idx and RES[rid]["kind"] != "Tool":
+                        problems.append(f"{tag} '{g['topic']}': Primary {rid} is not scheduled this week")
+                    if code == "P" and is_paid(rid) and RES[rid]["kind"] != "Book":
+                        problems.append(f"{tag} '{g['topic']}': {rid} is paid and not a book, so it can only be a Supplement")
+                    for i in idx:
+                        if w["roles"][i]:
+                            problems.append(f"{tag}: {rid} on {w['plan'][i][0]} is in two groups ('{w['roles'][i][1]}', '{g['topic']}')")
+                        w["roles"][i] = (code, g["topic"])
+                    it = items.setdefault((rid, code), dict(rid=rid, role=code, idx=[]))
+                    it["idx"] = sorted(it["idx"] + idx)
+            items = list(items.values())
+            firsts = [it["idx"][0] for it in items if it["role"] == "P" and it["idx"]]
+            for it in items:
+                if it["role"] == "S" and it["idx"] and firsts and it["idx"][0] < min(firsts):
+                    problems.append(f"{tag} '{g['topic']}': Supplement {it['rid']} is scheduled before the first Primary")
+            if not any(it["role"] == "P" for it in items):
+                notes.append(f"{tag} '{g['topic']}' has no Primary")
+            items.sort(key=lambda it: ("PSR".index(it["role"]), it["idx"][0] if it["idx"] else 10 ** 6))
+            w["groups"].append(dict(topic=g["topic"], items=items))
+        for i, e in enumerate(w["plan"]):
+            if e[3] and not w["roles"][i]:
+                problems.append(f"{tag}: {e[3]} on {e[0]} has no role (add it to roles_data.py)")
+    return problems, notes
 
 
 def validate(seq):
@@ -118,11 +183,71 @@ def resource_usage(seq):
     """resource id -> list of uses in schedule order."""
     uses = OrderedDict()
     for w in seq:
-        for (d, m, s, r, t) in sorted(w["plan"], key=lambda e: DAYS.index(e[0])):
+        for i, (d, m, s, r, t) in enumerate(w["plan"]):
             if r:
+                code, topic = w["roles"][i]
                 uses.setdefault(r, []).append(dict(week=w["n"], module=w["module"], day=d, minutes=m, strategy=s, detail=md_inline(t),
-                                                   date=(w["start"] + timedelta(days=DAYS.index(d))).isoformat()))
+                                                   date=(w["start"] + timedelta(days=DAYS.index(d))).isoformat(),
+                                                   role=code, topic=topic))
     return uses
+
+
+def role_name(code):
+    return ROLE_INFO[code][0]
+
+
+def rl_tag(code, rid=None):
+    """Compact one-letter role tag for the dense printed schedule."""
+    paid = "$" if rid and code == "S" and is_paid(rid) else ""
+    return f'<span class="pill role role-{code.lower()}" title="{role_name(code)}">{code}{paid}</span>'
+
+
+def role_pill(code, rid=None):
+    paid = " · paid, optional" if rid and code == "S" and is_paid(rid) else ""
+    return f'<span class="pill role role-{code.lower()}">{role_name(code)}{paid}</span>'
+
+
+ROLES_NOTE = ("Every resource is labelled <strong>per topic</strong>, so the same resource can be Primary for one topic and a "
+              "Reference for another. Inside each topic: do the <strong>primary</strong> first, then the <strong>supplements</strong> "
+              "you want, and keep the <strong>references</strong> open while you build. A supplement that has time in the plan is still the "
+              "first thing to skip when you're short of time; never skip a primary. Books can be Primary even when paid; any other "
+              "paid resource (a course or a tool) is only ever a Supplement, marked <em>paid, optional</em>.")
+
+
+def roles_legend_html():
+    rows = "".join(f"<tr><td>{role_pill(c)}</td><td>{esc(d)}</td></tr>" for c, (n, d) in ROLE_INFO.items())
+    return f'<div class="tablewrap"><table><tbody>{rows}</tbody></table></div><p class="small muted">{ROLES_NOTE}</p>'
+
+
+def item_when(w, it):
+    """'Sat 45 min + Sun 1 h · Deep read' for an item's uses in week w (or how to use an unscheduled one)."""
+    if not it["idx"]:
+        R = RES[it["rid"]]
+        if it["role"] == "P":
+            return "free tool: use it in the scheduled practice"
+        if it["role"] == "S":
+            return f"optional extra, not scheduled ({R['length']})" if R["length"] not in ("-", "reference") else "optional extra, not scheduled"
+        return "look things up when needed"
+    per_day = OrderedDict()
+    hows = []
+    for i in it["idx"]:
+        d, m, s, _, _ = w["plan"][i]
+        per_day[d] = per_day.get(d, 0) + m
+        if STRATEGIES[s][0] not in hows:
+            hows.append(STRATEGIES[s][0])
+    return " + ".join(f"{d} {hm(m)}" for d, m in per_day.items()) + " · " + ", ".join(hows)
+
+
+def groups_html(w):
+    if not w["groups"]:
+        return ""
+    out = []
+    for g in w["groups"]:
+        lis = "".join(f'<li>{role_pill(it["role"], it["rid"])} <a href="{esc(RES[it["rid"]]["url"])}">{esc(RES[it["rid"]]["title"])}</a> '
+                      f'<span class="muted small">({esc(RES[it["rid"]]["by"])}) · {esc(item_when(w, it))}</span></li>' for it in g["items"])
+        out.append(f'<div class="grp"><div class="gt">{esc(g["topic"])}</div><ul class="gl">{lis}</ul></div>')
+    return ('<div class="card avoid"><strong>Resources by topic</strong> <span class="muted small">(primary first, then supplements, then references)</span>'
+            + "".join(out) + "</div>")
 
 
 CSS = r"""
@@ -148,6 +273,11 @@ button,.btn{font:inherit;cursor:pointer;border:1px solid var(--border);backgroun
 button.active,.btn.active{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
 input[type=search]{font:inherit;padding:8px 12px;border-radius:8px;border:1px solid var(--border);background:var(--surface);color:var(--text);width:100%;max-width:420px}
 .stat{font-size:1.6rem;font-weight:700;line-height:1.1}
+.role{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.role-p{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.role-s{background:var(--surface);color:var(--link);border-color:var(--link)}
+.role-r{background:var(--surface-2);color:var(--muted);border-style:dashed}
+.grp{margin:.6em 0 0}.grp .gt{font-weight:700}.gl{margin:.2em 0 0;padding-left:0;list-style:none}.gl li{margin:.3em 0}
 """
 
 PRINT_CSS = r"""
@@ -167,12 +297,12 @@ def week_label(w):
 
 def plan_table(w, link=True):
     rows = []
-    for (d, m, s, r, t) in sorted(w["plan"], key=lambda e: DAYS.index(e[0])):
+    for i, (d, m, s, r, t) in enumerate(w["plan"]):
         res = ""
         if r:
             R = RES[r]
             title = f'<a href="{esc(R["url"])}">{esc(R["title"])}</a>' if link else esc(R["title"])
-            res = f'{title} <span class="muted small">({esc(R["by"])})</span><br>'
+            res = f'{role_pill(w["roles"][i][0], r)} {title} <span class="muted small">({esc(R["by"])})</span><br>'
         date = w["start"] + timedelta(days=DAYS.index(d))
         rows.append(f'<tr><td>{d} {date.strftime("%d %b")}</td><td class="min">{hm(m)}</td>'
                     f'<td><span class="pill">{STRATEGIES[s][0]}</span></td><td>{res}{md_inline(t)}</td></tr>')
@@ -252,6 +382,8 @@ def method_html():
 <tr><td>Friday</td><td>1 h</td><td>Weekly evaluation</td></tr></tbody></table></div>
 <h3>Strategy legend (the "How" column)</h3>
 <div class="tablewrap"><table><tbody>{rows}</tbody></table></div>
+<h3 id="roles">Resource roles legend (Primary, Supplement, Reference)</h3>
+{roles_legend_html()}
 <h3>Study rules that make the difference</h3>
 <ul>
 <li><strong>Type, never paste.</strong> Copy-paste is allowed only in <code>00_Sandbox</code>.</li>
@@ -304,7 +436,7 @@ def build_syllabus(seq, usage):
 <ul><li><strong>Engine:</strong> Godot 4.7.2 (Standard), installed portable in <code>Engine/</code>. The course moves to 4.8 when it's stable.</li>
 <li><strong>Projects:</strong> <code>Projects/</code> holds <code>00_Sandbox</code> (ungraded playground) and one folder per module. Open them via Project Manager → Scan.</li>
 <li><strong>Testing:</strong> GUT 9.7.1 inside each project; run <code>check.bat</code>. GitHub Actions re-runs passed stages on every push.</li>
-<li><strong>Pixel art:</strong> Aseprite (recommended, ~$20) or Pixelorama (free). Palettes from Lospec.</li>
+<li><strong>Pixel art:</strong> Pixelorama (free, primary) or Aseprite (~$20, paid, optional). Palettes from Lospec.</li>
 <li><strong>Audio:</strong> jsfxr / ChipTone for SFX, BeepBox / LMMS for music, Audacity for editing.</li>
 <li><strong>Logs and tracking:</strong> <code>Sessions/</code> (daily logs), <code>Attendance/</code>, <code>EvaluationsandCertificates/</code>, <code>Emergencies/ACTION_ITEMS.md</code>.</li>
 <li><strong>Costs:</strong> all software except Aseprite (~$20; Pixelorama is free) and most resources are free. <strong>Recommended paid books</strong> are Pixel Logic, A Theory of Fun and The Art of Game Design. Free substitutes: saint11's pixel-art tutorials, and Game Maker's Toolkit and Design Doc videos. Other paid books are optional extra depth.</li></ul></section>"""]
@@ -324,13 +456,13 @@ def build_syllabus(seq, usage):
             extra = f'<div class="card avoid"><strong>Concepts and sub-concepts</strong><ul>{con}</ul></div>' if con else ""
             body.append(f"""<section class="avoid"><h3>{week_label(w)} · {esc(w['title'])}</h3>
 <p class="small muted">{fmt_date(w['start'])} → {fmt_date(w['end'])} · Project: {esc(w['stages'])} · Evaluation: {esc(w['eval_focus'])}</p>
-<p><strong>The big idea:</strong> {md_inline(w['big'])}</p>{extra}{plan_table(w)}</section>""")
+<p><strong>The big idea:</strong> {md_inline(w['big'])}</p>{extra}{plan_table(w)}{groups_html(w)}</section>""")
 
     body.append('<section class="pb"><h2 id="final">Buffer weeks, the gap and the Final Total Evaluation</h2>')
     for w in seq:
         if w["kind"] in ("buffer", "gap", "final"):
             body.append(f"<section class='avoid'><h3>Week {w['n']} · {esc(w['title'])}</h3><p class='small muted'>{fmt_date(w['start'])} → {fmt_date(w['end'])}</p>"
-                        f"<p>{md_inline(w['big'])}</p>{plan_table(w)}</section>")
+                        f"<p>{md_inline(w['big'])}</p>{plan_table(w)}{groups_html(w)}</section>")
     body.append("</section>")
 
     kinds = {}
@@ -339,7 +471,10 @@ def build_syllabus(seq, usage):
     krow = " · ".join(f"{k}: {v}" for k, v in sorted(kinds.items(), key=lambda x: -x[1]))
     body.append(f"""<section class="pb"><h2 id="resources">Resources</h2>
 <p><strong>{len(usage)}</strong> resources are scheduled by day, minutes and strategy in the week plans above ({krow}). Plus a reference shelf, tools, asset sources and communities. The <a href="{PAGES}Other_Materials/resources.html">resources webpage</a> lists all {len(RES)} of them by module (in order of first use, with when, how long and how) and as one combined list. It also explains which links from your notes were <em>not</em> used, and why.</p>
-<p>Every link was checked live on 2026-11-28. YouTube lengths, titles and dates come from the videos themselves. Videos made for Godot 3 are labelled "concept only".</p></section>""")
+<p>Every link was checked live on 2026-11-28. YouTube lengths, titles and dates come from the videos themselves. Videos made for Godot 3 are labelled "concept only".</p>
+<h3>Primary, Supplement and Reference</h3>
+<p>Each week's resources are grouped <strong>by topic</strong> (a stage block, a mini-course or the pixel-art track) in the <em>Resources by topic</em> box under that week's plan, and every resource line in the plans carries its label. The resources webpage shows the same groups under <em>By topic</em>.</p>
+{roles_legend_html()}</section>""")
 
     page = f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Godot Course Syllabus</title><style>{CSS}{PRINT_CSS}</style></head><body><main class="wrap">{''.join(body)}</main></body></html>"""
@@ -358,10 +493,11 @@ def build_schedule_print(seq):
     for w in seq:
         cells = ""
         for d in DAYS:
-            items = [e for e in w["plan"] if e[0] == d]
+            items = [(i, e) for i, e in enumerate(w["plan"]) if e[0] == d]
             date = w["start"] + timedelta(days=DAYS.index(d))
-            lines = "".join(f"<div class='it'><b>{hm(m)}</b> {STRATEGIES[s][0]}: {md_inline(RES[r]['title']) + ' · ' if r else ''}{md_inline(t)}</div>"
-                            for (_, m, s, r, t) in items)
+            lines = "".join(f"<div class='it'><b>{hm(m)}</b> {STRATEGIES[s][0]}: "
+                            f"{(rl_tag(w['roles'][i][0], r) + md_inline(RES[r]['title']) + ' · ') if r else ''}{md_inline(t)}</div>"
+                            for i, (_, m, s, r, t) in items)
             cells += f"<td><div class='dh'>{d} {date.strftime('%d %b')}</div>{lines}</td>"
         color = MOD_COLORS[w["module"] - 1] if w["module"] else "#777"
         detail.append(f"<section class='avoid wk' style='border-left:5px solid {color}'><h3>{week_label(w)} · {esc(w['title'])} "
@@ -369,11 +505,14 @@ def build_schedule_print(seq):
                       f"<table class='days'><tr>{cells}</tr></table></section>")
     extra_css = """@page{size:A4 landscape;margin:10mm}
 .days td{width:14.28%;font-size:8pt;line-height:1.3;border:1px solid var(--border);padding:4px}.dh{font-weight:700;margin-bottom:3px}.it{margin-bottom:4px}
-.wk{padding-left:8px;margin:10px 0}.wk h3{margin:.2em 0 .4em;font-size:11.5pt}@media print{body{font-size:9.5pt}}"""
+.wk{padding-left:8px;margin:10px 0}.wk h3{margin:.2em 0 .4em;font-size:11.5pt}@media print{body{font-size:9.5pt}}
+.days .role{font-size:6.5pt;padding:0 .35em;margin-right:2px}"""
+    legend = " · ".join(f"{rl_tag(c)} <strong>{role_name(c)}</strong>: {esc(d)}" for c, (n, d) in ROLE_INFO.items())
     page = f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Godot Course Schedule</title><style>{CSS}{PRINT_CSS}{extra_css}</style></head><body><main class="wrap">
 <h1>Course Schedule · 59 weeks</h1><p class="muted">{esc(VERSION)} · Learner: {LEARNER} · Weeks run <strong>Saturday → Friday</strong> · Weekly evaluation every <strong>Friday</strong> · Budget 12 h/week (Sat 3.5 h, Sun 3.5 h, Mon–Fri 1 h)</p>
 <p class="small">Interactive version: <a href="{PAGES}ScheduleandStrategies/schedule.html">{PAGES}ScheduleandStrategies/schedule.html</a></p>
+<p class="small days">Resource labels in the day cells, given per topic: {legend} Paid courses and tools are only ever Supplements, shown as <span class="pill role role-s">S$</span> (paid, optional).</p>
 <h2>Overview</h2><div class="tablewrap"><table><thead><tr><th>Week</th><th>Dates</th><th></th><th>Topic</th><th>Project</th><th>Evaluation</th></tr></thead><tbody>{rows}</tbody></table></div>
 <h2 class="pb">Week by week</h2>{''.join(detail)}</main></body></html>"""
     out = ROOT / "ScheduleandStrategies" / "Schedule_print.html"
@@ -388,11 +527,22 @@ def web_data(seq, usage):
                           start=w["start"].isoformat(), end=w["end"].isoformat(), stages=w["stages"], eval=w["eval_focus"],
                           concepts=[md_inline(c) for c in w["concepts"]],
                           plan=[dict(day=d, date=(w["start"] + timedelta(days=DAYS.index(d))).isoformat(), min=m, how=STRATEGIES[s][0],
-                                     res=r, text=md_inline(t)) for (d, m, s, r, t) in sorted(w["plan"], key=lambda e: DAYS.index(e[0]))]))
+                                     res=r, text=md_inline(t), role=w["roles"][i][0] if r else None, topic=w["roles"][i][1] if r else None)
+                                for i, (d, m, s, r, t) in enumerate(w["plan"])]))
+    groups, listed = [], {}
+    for w in seq:
+        for g in w["groups"]:
+            groups.append(dict(week=w["n"], module=w["module"], topic=g["topic"],
+                               items=[dict(id=it["rid"], role=it["role"], idx=it["idx"], when=item_when(w, it)) for it in g["items"]]))
+            for it in g["items"]:
+                if not it["idx"]:
+                    listed.setdefault(it["rid"], []).append(dict(week=w["n"], module=w["module"], topic=g["topic"], role=it["role"]))
     mods = [dict(n=m["n"], title=m["title"], tagline=m["tagline"], color=MOD_COLORS[m["n"] - 1], project=m["project"]["name"],
                  summary=m["project"]["summary"], folder=m["project"]["folder"], stages=m["project"]["stages"], outcomes=m["outcomes"]) for m in MODULES]
-    res = {k: dict(v, total=sum(u["minutes"] for u in usage.get(k, [])), uses=usage.get(k, [])) for k, v in RES.items()}
+    res = {k: dict(v, total=sum(u["minutes"] for u in usage.get(k, [])), uses=usage.get(k, []), listed=listed.get(k, []),
+                   paid=is_paid(k)) for k, v in RES.items()}
     return dict(weeks=weeks, modules=mods, resources=res, strategies={v[0]: v[1] for v in STRATEGIES.values()},
+                groups=groups, roles={c: dict(name=n, desc=d) for c, (n, d) in ROLE_INFO.items()}, roles_note=ROLES_NOTE,
                 reviewed=[dict(title=a, url=b, why=c) for a, b, c in REVIEWED_NOT_USED], version=VERSION, repo=REPO)
 
 
@@ -424,6 +574,7 @@ EXTRA_WEB_CSS = r"""
 .res-row{border-top:1px solid var(--border);padding:10px 0}
 .uses{margin:.3em 0 0 0;padding-left:1.1em;font-size:.9rem}
 .kv{display:flex;flex-wrap:wrap;gap:6px;margin:.25em 0}
+.wkgrp{border-top:1px solid var(--border);margin-top:10px}.wkgrp h3{margin:.7em 0 .2em}.wkgrp .grp{margin:.5em 0 0 .2em;padding-left:10px;border-left:3px solid var(--border)}
 @media(max-width:560px){.day{grid-template-columns:1fr}.wrap{padding:16px 16px 48px}h1{font-size:1.6rem}}
 """
 
@@ -437,6 +588,7 @@ var DATA=JSON.parse(document.getElementById('data').textContent);
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function hm(m){var h=Math.floor(m/60),r=m%60;return h?(r?h+' h '+String(r).padStart(2,'0'):h+' h'):r+' min'}
 function fmt(d){return new Date(d+'T12:00:00').toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short'})}
+function rolePill(c,r){if(!c)return '';var x=DATA.roles[c];return '<span class="pill role role-'+c.toLowerCase()+'" title="'+esc(x.desc)+'">'+esc(x.name)+(c==='S'&&r&&r.paid?' · paid, optional':'')+'</span>'}
 function store(){try{return JSON.parse(localStorage.getItem('godot-course-done')||'{}')}catch(e){return {}}}
 function save(o){try{localStorage.setItem('godot-course-done',JSON.stringify(o))}catch(e){}}
 """
@@ -462,7 +614,7 @@ function render(){
    var date=items[0][0].date;
    days+='<div class="day"><div class="dl">'+d+'<small>'+fmt(date)+'</small></div><div>'+items.map(function(x){var p=x[0],id=w.n+'-'+x[1],res=p.res?R[p.res]:null;
      return '<label class="item'+(done[id]?' done':'')+'"><input type="checkbox" data-id="'+id+'"'+(done[id]?' checked':'')+'><span class="mins">'+hm(p.min)+'</span><span class="txt"><span class="pill">'+esc(p.how)+'</span> '+
-      (res?'<a href="'+esc(res.url)+'" target="_blank" rel="noopener">'+esc(res.title)+'</a> <span class="muted small">('+esc(res.by)+')</span> · ':'')+p.text+'</span></label>'}).join('')+'</div></div>'});
+      (res?rolePill(p.role,res)+' <a href="'+esc(res.url)+'" target="_blank" rel="noopener">'+esc(res.title)+'</a> <span class="muted small">('+esc(res.by)+')</span> · ':'')+p.text+'</span></label>'}).join('')+'</div></div>'});
   var con=w.concepts.length?'<details><summary class="small"><strong>Concepts ('+w.concepts.length+')</strong></summary><ul>'+w.concepts.map(function(c){return '<li>'+c+'</li>'}).join('')+'</ul></details>':'';
   out+='<details class="card week'+(w.n===CW?' current':'')+'" id="w'+w.n+'" style="border-left-color:'+color(w)+'"'+(w.n===OPEN?' open':'')+'><summary>'+tag(w)+
    '<span class="wt">Week '+w.n+' · '+esc(w.title)+'</span><span class="muted small">'+fmt(w.start)+' → '+fmt(w.end)+(w.n===CW?' · <strong>THIS WEEK</strong>':'')+'</span></summary>'+
@@ -483,10 +635,12 @@ render();
 """
 
 def build_schedule_web(data):
-    body = """<h1>Course Schedule</h1>
+    body = f"""<h1>Course Schedule</h1>
 <p class="muted">59 weeks · Saturday → Friday · 12 h/week · weekly evaluation on Fridays · <a href="Schedule.pdf">PDF version</a></p>
 <div class="card"><div id="status"></div><div class="progress" id="prog" style="margin:10px 0 4px"></div><div class="small muted" id="progtxt"></div>
 <div style="margin-top:10px"><button id="jump" class="active">Jump to this week</button></div></div>
+<details class="card"><summary><strong>Resource labels</strong>: {" ".join(role_pill(c) for c in ROLE_INFO)}</summary>{roles_legend_html()}
+<p class="small">Every week's resources grouped by topic: <a href="../Other_Materials/resources.html">resources page → By topic</a>.</p></details>
 <h2>Modules</h2><div class="grid cols-4" id="mods"></div>
 <h2>Weeks</h2><input type="search" id="q" placeholder="Search topics, resources, stages…" aria-label="Search the schedule"><div class="chips" id="chips"></div>
 <div id="weeks"></div>"""
@@ -497,22 +651,40 @@ def build_schedule_web(data):
 
 
 RESOURCES_JS = r"""
-var R=DATA.resources,M=DATA.modules,W=DATA.weeks,mode='module',q='',kind='all';
+var R=DATA.resources,M=DATA.modules,W=DATA.weeks,G=DATA.groups,mode='topic',q='',kind='all';
 var VERD={CORE:'Scheduled',OPTIONAL:'Optional',REF:'Reference shelf',TOOL:'Tool',ASSETS:'Assets',COMMUNITY:'Community'};
 function wk(n){return W[n-1]}
+function inMod(x,inModule){return inModule==null||x.module===inModule||(inModule==='other'&&!x.module)}
+function pills(r,tot,noverd){return '<div class="kv"><span class="pill">'+esc(r.kind)+'</span><span class="pill">'+esc(r.length)+'</span><span class="pill">'+esc(r.cost)+'</span>'+(r.year?'<span class="pill">'+esc(r.year)+'</span>':'')+(noverd?'':'<span class="pill">'+(VERD[r.verdict]||r.verdict)+'</span>')+(tot?'<span class="pill">scheduled: '+hm(tot)+'</span>':'')+'</div>'}
 function card(id,r,inModule){
-  var uses=r.uses.filter(function(u){return inModule==null||u.module===inModule||(inModule==='other'&&!u.module)});
-  var ul=uses.length?'<ul class="uses">'+uses.map(function(u){var w=wk(u.week);return '<li><strong>Week '+u.week+' '+u.day+'</strong> <span class="muted">'+fmt(u.date)+'</span> · '+hm(u.minutes)+' · <span class="pill">'+esc(u_how(u))+'</span> '+u.detail+'</li>'}).join('')+'</ul>':'';
+  var uses=r.uses.filter(function(u){return inMod(u,inModule)});
+  var ls=r.listed.filter(function(l){return inMod(l,inModule)});
+  var li=uses.map(function(u){return '<li><strong>Week '+u.week+' '+u.day+'</strong> <span class="muted">'+fmt(u.date)+'</span> · '+rolePill(u.role,r)+' <em class="small">'+esc(u.topic)+'</em> · '+hm(u.minutes)+' · <span class="pill">'+esc(u_how(u))+'</span> '+u.detail+'</li>'}).join('')+
+   ls.map(function(l){return '<li><strong>Week '+l.week+'</strong> · '+rolePill(l.role,r)+' <em class="small">'+esc(l.topic)+'</em> · <span class="muted">'+(l.role==='R'?'look things up when needed':(l.role==='P'?'free tool for this topic':'optional extra, not scheduled'))+'</span></li>'}).join('');
   var tot=uses.reduce(function(a,u){return a+u.minutes},0);
-  return '<div class="res-row"><div><a href="'+esc(r.url)+'" target="_blank" rel="noopener"><strong>'+esc(r.title)+'</strong></a> <span class="muted">· '+esc(r.by)+'</span></div>'+
-   '<div class="kv"><span class="pill">'+esc(r.kind)+'</span><span class="pill">'+esc(r.length)+'</span><span class="pill">'+esc(r.cost)+'</span>'+(r.year?'<span class="pill">'+esc(r.year)+'</span>':'')+'<span class="pill">'+(VERD[r.verdict]||r.verdict)+'</span>'+(tot?'<span class="pill">scheduled: '+hm(tot)+'</span>':'')+'</div>'+
-   (r.note?'<div class="small">'+esc(r.note)+'</div>':'')+ul+'</div>'}
+  return '<div class="res-row"><div><a href="'+esc(r.url)+'" target="_blank" rel="noopener"><strong>'+esc(r.title)+'</strong></a> <span class="muted">· '+esc(r.by)+'</span></div>'+pills(r,tot)+
+   (r.note?'<div class="small">'+esc(r.note)+'</div>':'')+(li?'<ul class="uses">'+li+'</ul>':'')+'</div>'}
+function gitem(g,it){var r=R[it.id],w=wk(g.week);
+  var lines=it.idx.map(function(i){var p=w.plan[i];return '<li><strong>'+fmt(p.date)+'</strong> · '+hm(p.min)+' · <span class="pill">'+esc(p.how)+'</span> '+p.text+'</li>'}).join('');
+  return '<div class="res-row"><div>'+rolePill(it.role,r)+' <a href="'+esc(r.url)+'" target="_blank" rel="noopener"><strong>'+esc(r.title)+'</strong></a> <span class="muted">· '+esc(r.by)+'</span></div>'+pills(r,0,true)+
+   (lines?'<ul class="uses">'+lines+'</ul>':'<div class="small muted">'+esc(it.when)+'</div>')+'</div>'}
+function topicWeeks(inModule){
+  var out='',last=null;
+  G.forEach(function(g){if(!inMod(g,inModule))return;
+   var its=g.items.filter(function(it){return match(it.id,R[it.id])});if(!its.length)return;
+   if(g.week!==last){var w=wk(g.week);out+=(last?'</div>':'')+'<div class="wkgrp"><h3>Week '+w.n+(w.module?' · M'+w.module+'.'+w.mweek:'')+' · '+esc(w.title)+' <span class="muted small">'+fmt(w.start)+' → '+fmt(w.end)+' · Project: '+esc(w.stages)+'</span></h3>';last=g.week}
+   out+='<div class="grp"><div class="gt">'+esc(g.topic)+'</div>'+its.map(function(it){return gitem(g,it)}).join('')+'</div>'});
+  return out?out+'</div>':''}
 var HOW={};Object.keys(DATA.strategies).forEach(function(k){HOW[k]=k});
 function u_how(u){var map={READ:'Deep read',SKIM:'Skim',WATCH:'Watch',CODE:'Code-along',REBUILD:'Rebuild from memory',BUILD:'Project stage',DRILL:'Drill',DESIGN:'Design exercise',PLAY:'Playtest / critical play',ART:'Pixel-art practice',WRITE:'Write',EVAL:'Weekly evaluation',EXAM:'Exam'};return map[u.strategy]||u.strategy}
 function match(id,r){if(kind!=='all'&&r.kind!==kind)return false;if(!q)return true;return (r.title+' '+r.by+' '+r.note+' '+r.kind).toLowerCase().indexOf(q)>=0}
 function render(){
  var out='';
- if(mode==='module'){
+ if(mode==='topic'){
+  M.forEach(function(m){var t=topicWeeks(m.n);if(!t)return;
+   out+='<section class="card" style="border-top:5px solid '+m.color+'"><h2 style="margin-top:0">M'+m.n+' · '+esc(m.title)+'</h2><p class="small muted">Week by week, topic by topic: <strong>primary first, then supplements, then references</strong>. Each line: when → how long → how (strategy) → exactly what.</p>'+t+'</section>'});
+  var ot=topicWeeks('other');if(ot)out+='<section class="card"><h2 style="margin-top:0">Buffer weeks</h2>'+ot+'</section>';
+ } else if(mode==='module'){
   M.forEach(function(m){
    var ids=Object.keys(R).filter(function(id){return R[id].uses.some(function(u){return u.module===m.n})&&match(id,R[id])});
    ids.sort(function(a,b){var fa=R[a].uses.filter(function(u){return u.module===m.n})[0],fb=R[b].uses.filter(function(u){return u.module===m.n})[0];return fa.date<fb.date?-1:fa.date>fb.date?1:0});
@@ -549,9 +721,10 @@ render();
 def build_resources_web(data):
     legend = "".join(f"<tr><td><span class='pill'>{esc(k)}</span></td><td>{esc(v)}</td></tr>" for k, v in data["strategies"].items())
     body = f"""<h1>Course Resources</h1>
-<p class="muted">Every resource for the 8 modules in one place: <strong>by module, in the order you use them</strong>, with <strong>when</strong> (week/day/date), <strong>how long</strong>, and <strong>how</strong> (strategy). Plus one combined list. Links checked 2026-11-28.</p>
+<p class="muted">Every resource for the 8 modules in one place: <strong>grouped by topic</strong> with a <strong>Primary / Supplement / Reference</strong> label, <strong>by module, in the order you use them</strong>, with <strong>when</strong> (week/day/date), <strong>how long</strong>, and <strong>how</strong> (strategy). Plus one combined list. Links checked 2026-11-28.</p>
 <div class="grid cols-4" id="stats"></div>
-<div class="chips" id="modes"><button data-m="module" class="active">By module (in order)</button><button data-m="all">Combined list A–Z</button><button data-m="shelf">Optional, reference, tools, assets, community</button><button data-m="rejected">Reviewed, not used</button></div>
+<details class="card" open><summary><strong>Resource labels</strong>: {" ".join(role_pill(c) for c in ROLE_INFO)}</summary>{roles_legend_html()}</details>
+<div class="chips" id="modes"><button data-m="topic" class="active">By topic (primary → supplement → reference)</button><button data-m="module">By module (in order)</button><button data-m="all">Combined list A–Z</button><button data-m="shelf">Optional, reference, tools, assets, community</button><button data-m="rejected">Reviewed, not used</button></div>
 <input type="search" id="q" placeholder="Search resources…" aria-label="Search resources"><div class="chips" id="kinds"></div>
 <div id="list"></div>
 <details class="card"><summary><strong>Strategy legend</strong>: what "Code-along", "Deep read" etc. mean</summary><div class="tablewrap"><table><tbody>{legend}</tbody></table></div></details>"""
@@ -588,11 +761,23 @@ def build_week_guides(seq):
                  f" · Project: {w['stages']} · Evaluation: {w['eval_focus']}", "", f"> **The big idea:** {md_plain(w['big'])}", ""]
         if w["concepts"]:
             lines += ["## Concepts and sub-concepts", ""] + [f"- {md_plain(c)}" for c in w["concepts"]] + [""]
-        lines += ["## Day-by-day plan", "", "| Day | Time | How | What exactly |", "|---|---|---|---|"]
-        for (day, m, s, r, t) in sorted(w["plan"], key=lambda e: DAYS.index(e[0])):
+        if w["groups"]:
+            lines += ["## Resources by topic", "",
+                      "> " + " · ".join(f"**{n}**: {d}" for c, (n, d) in ROLE_INFO.items())
+                      + " Short of time? Skip supplements first, never a primary. Paid courses and tools are only ever Supplements (*paid, optional*).", ""]
+            for g in w["groups"]:
+                lines += [f"### {md_plain(g['topic'])}", ""]
+                for it in g["items"]:
+                    R = RES[it["rid"]]
+                    paid = ", paid, optional" if it["role"] == "S" and is_paid(it["rid"]) else ""
+                    lines.append(f"- **{role_name(it['role'])}**{paid}: [{R['title']}]({R['url']}) ({R['by']}) · {item_when(w, it)}")
+                lines.append("")
+        lines += ["## Day-by-day plan", "", "| Day | Time | How | Role | What exactly |", "|---|---|---|---|---|"]
+        for i, (day, m, s, r, t) in enumerate(w["plan"]):
             date = w["start"] + timedelta(days=DAYS.index(day))
             res = f"[{RES[r]['title']}]({RES[r]['url']}) ({RES[r]['by']}): " if r else ""
-            lines.append(f"| {day} {date.strftime('%d %b')} | {hm(m)} | {STRATEGIES[s][0]} | {res}{md_plain(t).replace('|', '/')} |")
+            role = role_name(w["roles"][i][0]) if r else ""
+            lines.append(f"| {day} {date.strftime('%d %b')} | {hm(m)} | {STRATEGIES[s][0]} | {role} | {res}{md_plain(t).replace('|', '/')} |")
         lines += ["", "## How to approach this week",
                   "1. **Saturday starts with theory**: read and watch the fundamentals *before* building.",
                   "2. **Code-alongs happen in `00_Sandbox`**; graded work happens in the module project.",
@@ -603,12 +788,15 @@ def build_week_guides(seq):
         (d / f"W{w['n']:02d}.md").write_text("\n".join(lines), encoding="utf-8")
 
 # --------------------------------------------------------------------------- book list
-def build_books(usage):
+def build_books(usage, groups):
+    """groups: the web-data topic groups (week, topic, items with role and idx)."""
     books = [(k, v) for k, v in RES.items() if v["kind"] == "Book"]
     books.sort(key=lambda kv: (kv[1]["cost"] != "Free", kv[1]["verdict"] != "CORE", kv[1]["title"]))
     L = ["# Book list", "", "Every book in the course: free ones first, then paid, with **when** each is used, **how long**, and **how**.",
          "**Paid books marked Core** (Pixel Logic, A Theory of Fun, The Art of Game Design) are strongly recommended. If you'd rather not buy them, use these free substitutes on the same days: Pixel Logic → [saint11's pixel-art tutorials](https://saint11.art/blog/pixel-art-tutorials/); Koster and Schell → Game Maker's Toolkit and Design Doc videos on the topic. Books marked *Optional* are extra depth.", "",
-         "| Book | Author | Cost | Role | Scheduled time | Link |", "|---|---|---|---|---|---|"]
+         "**Status** is the book's place in the course overall. Each use below also shows its **role for that topic**: "
+         + " · ".join(f"**{n}**: {d}" for c, (n, d) in ROLE_INFO.items()) + " Books can be Primary even when paid.", "",
+         "| Book | Author | Cost | Status | Scheduled time | Link |", "|---|---|---|---|---|---|"]
     for k, v in books:
         tot = sum(u["minutes"] for u in usage.get(k, []))
         role = {"CORE": "Core", "OPTIONAL": "Optional", "REF": "Reference"}.get(v["verdict"], v["verdict"])
@@ -617,8 +805,12 @@ def build_books(usage):
     for k, v in books:
         L += [f"### {v['title']}", "", f"_{v['note']}_" if v["note"] else "", ""]
         uses = usage.get(k, [])
-        L += [f"- Week {u['week']} {u['day']} ({u['date']}): {hm(u['minutes'])}, {[x[0] for x in STRATEGIES.values()][list(STRATEGIES).index(u['strategy'])]}. "
-              f"{re.sub('<[^>]+>', '', u['detail'])}" for u in uses] or ["- Not scheduled. Optional or extra practice; use it whenever you want more depth."]
+        extra = [f"- Week {g['week']}: **{ROLE_INFO[it['role']][0]}** for *{g['topic']}*. Not scheduled: "
+                 + ("an optional extra after the primary." if it["role"] == "S" else "look things up when needed.")
+                 for g in groups for it in g["items"] if it["id"] == k and not it["idx"]]
+        L += [f"- Week {u['week']} {u['day']} ({u['date']}): **{ROLE_INFO[u['role']][0]}** for *{u['topic']}* · {hm(u['minutes'])}, "
+              f"{STRATEGIES[u['strategy']][0]}. {re.sub('<[^>]+>', '', u['detail'])}" for u in uses] + extra \
+            or ["- Not scheduled. Optional or extra practice; use it whenever you want more depth."]
         L.append("")
     L += [f"_Generated from `tools/course_builder` · {VERSION}_", ""]
     (ROOT / "Book_listings" / "Books.md").write_text("\n".join(L), encoding="utf-8")
@@ -692,13 +884,25 @@ def to_pdf(html_path, pdf_path):
 def main():
     seq = build_sequence()
     problems = validate(seq)
+    role_notes = []
+    if not problems:
+        problems, role_notes = assign_roles(seq)
     if problems:
         print("VALIDATION PROBLEMS:")
         for p in problems:
             print("  -", p)
         sys.exit(1)
     usage = resource_usage(seq)
-    print(f"OK: {len(seq)} weeks, {sum(len(w['plan']) for w in seq)} activities, {len(usage)}/{len(RES)} resources scheduled")
+    groups = [g for w in seq for g in w["groups"]]
+    counts = {c: sum(1 for g in groups for it in g["items"] if it["role"] == c) for c in ROLE_INFO}
+    print(f"OK: {len(seq)} weeks, {sum(len(w['plan']) for w in seq)} activities, {len(usage)}/{len(RES)} resources scheduled, "
+          f"{len(groups)} topic groups ({counts['P']} primary, {counts['S']} supplement, {counts['R']} reference labels)")
+    for n in role_notes:
+        print("  note:", n)
+    placed = {it["rid"] for g in groups for it in g["items"]}
+    unplaced = [k for k in RES if k not in placed]
+    if unplaced:
+        print("  note: resources in no topic group (shelf only):", ", ".join(unplaced))
     unused = [k for k, v in RES.items() if v["verdict"] == "CORE" and k not in usage]
     if unused:
         print("  note: CORE resources not scheduled:", ", ".join(unused))
@@ -709,7 +913,7 @@ def main():
     build_resources_web(data)
     build_index(seq)
     build_week_guides(seq)
-    build_books(usage)
+    build_books(usage, data["groups"])
     if "--attendance" in sys.argv:
         build_attendance(seq)
     if "--pdf" in sys.argv:

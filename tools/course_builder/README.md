@@ -8,6 +8,7 @@ The whole course lives in **data files**, and every document is generated from t
 | `course_data_m3_m5.py` | Modules 3–5, buffer week 2 |
 | `course_data_m6_m8.py` | Modules 6–8, buffer week 3, gap weeks, the Final Total Evaluation |
 | `resources_data.py` | All resources (checked live 2026-11-28) + links reviewed but not used |
+| `roles_data.py` | Per week and per topic: which resources are **Primary**, **Supplement** or **Reference**. Every scheduled resource use must have a role (the build stops otherwise) |
 | `build.py` | Validates the data (every day's minutes against the budget, every resource reference) and generates everything |
 
 ```

@@ -11,4 +11,5 @@
 - Website: live at https://mahmud1-hub.github.io/GODOT_Crash_Course/ (Pages from main /root)
 - Open risks: none
 - System: 5 agents + 9 on-demand skills + scripts (registry AgentHub/SKILLS.md)
-- Last agent activity: 2026-11-29 skills + scripts added; guardian link-audit test (see agent_log)
+- Resources: every use labelled Primary / Supplement / Reference per topic (tools/course_builder/roles_data.py, build-enforced); policy: books paid OK, everything else free-first (paid = Supplement only)
+- Last agent activity: 2026-11-29 materials-creator resource roles (see agent_log)
