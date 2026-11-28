@@ -32,16 +32,67 @@ def W(title, big, concepts, plan, stages="", eval_focus=""):
                 stages=stages, eval_focus=eval_focus)
 
 
+# --- Assessment tiers (approved 2026-11-29): the exam follows what the topic needs -----------------
+# Module finals: weights AND exam time follow the module's tier.
+EXAM_TIERS = {
+    "concept":  dict(name="Concept",  practical=60, written=40, p_time="3 h", w_time="2 h",
+                     why="ideas you must truly understand; later modules stand on them"),
+    "balanced": dict(name="Balanced", practical=65, written=35, p_time="3.5 h", w_time="1.5 h",
+                     why="real theory (algorithms) mixed with hands-on systems"),
+    "handson":  dict(name="Hands-on", practical=70, written=30, p_time="4 h", w_time="1 h",
+                     why="skills learned by building; written questions are applied"),
+}
+MODULE_TIER = {1: "concept", 2: "handson", 3: "concept", 4: "handson",
+               5: "handson", 6: "balanced", 7: "handson", 8: "handson"}
+MODULE_TIER_WHY = {
+    1: "GDScript fundamentals, the game loop and vectors underpin everything",
+    2: "Movement, animation, tilemaps and combat are learned by building",
+    3: "Patterns (State, Command, event bus, data-driven) can be copied without being understood",
+    4: "Applies M3's architecture to concrete RPG systems",
+    5: "A tested battle engine; formulas are checked in the practical too",
+    6: "Procedural-generation algorithms need theory; life-sim systems are hands-on",
+    7: "Juice, shaders, tools, profiling and export are practical skills",
+    8: "Shipping your own game",
+}
+# Weekly evaluations: Part A quiz / Part B micro-task / Part C process (%, and minutes of the 60).
+EVAL_MIXES = {
+    "theory":   dict(name="Theory-leaning",   quiz=50, task=30, process=20, q_min=30, t_min=20),
+    "balanced": dict(name="Balanced",         quiz=40, task=40, process=20, q_min=25, t_min=25),
+    "handson":  dict(name="Hands-on-leaning", quiz=30, task=50, process=20, q_min=15, t_min=35),
+}
+# Default mix = share of the week's study minutes that is theory (READ/SKIM/WATCH/DESIGN/WRITE):
+# >= 33% → theory, < 20% → hands-on, otherwise balanced. Overrides for weeks whose ideas run deeper
+# than their reading time shows (keys are week keys "module.week").
+EVAL_THEORY_STRATEGIES = {"READ", "SKIM", "WATCH", "DESIGN", "WRITE"}
+EVAL_MIX_THRESHOLDS = (0.33, 0.20)
+EVAL_MIX_OVERRIDES = {"1.1": "theory", "3.1": "theory", "3.3": "theory", "3.4": "theory",
+                      "4.6": "balanced", "6.5": "theory", "6.6": "balanced"}
+
+
+def _exam_days(module_no):
+    tier = MODULE_TIER[module_no]
+    if tier == "concept":
+        return [("Mon", 60, "EXAM", None, "**Written exam, part 1** (concepts, code reading, find-the-bug)."),
+                ("Tue", 60, "EXAM", None, "**Written exam, part 2** (design question + architecture).")]
+    if tier == "balanced":
+        return [("Mon", 60, "EXAM", None, "**Written exam** (concepts, algorithm tracing, code reading, find-the-bug)."),
+                ("Tue", 30, "EXAM", None, "**Practical exam, part 2** (30 min): fix a seeded bug in a provided project."),
+                ("Tue", 30, "EXAM", None, "**Written exam, part 2** (30 min): one design question.")]
+    return [("Mon", 60, "EXAM", None, "**Written exam** (applied: code reading, find-the-bug, predict-the-output, one short design question)."),
+            ("Tue", 60, "EXAM", None, "**Practical exam, part 2: debug and extend** (1 h): fix seeded bugs in a provided project, then add one small feature.")]
+
+
 def EXAM_WEEK(module_no, project_name):
+    t = EXAM_TIERS[MODULE_TIER[module_no]]
     return dict(kind="exam", title=f"Module {module_no} exam and project week",
                 big="Show what you can do. The project proves you can build; the exams prove you understand.",
-                concepts=[], stages="Project submission", eval_focus="Module final",
+                concepts=[], stages="Project submission",
+                eval_focus=f"Module final ({t['name']} tier: practical {t['practical']}% / written {t['written']}%)",
                 plan=[
                     ("Sat", 210, "BUILD", None, f"Final polish of {project_name}. README + GIF + devlog post. **Submission deadline: Saturday 23:59.**"),
                     ("Sun", 180, "EXAM", None, "**Practical exam** (3 h, timed): build a feature from a spec with tests. Docs allowed, tutorials not."),
                     ("Sun", 30, "WRITE", None, "Write down what was hard in the practical while it's fresh."),
-                    ("Mon", 60, "EXAM", None, "**Written exam, part 1** (concepts, code reading, find-the-bug)."),
-                    ("Tue", 60, "EXAM", None, "**Written exam, part 2** (design question + architecture)."),
+                    ] + _exam_days(module_no) + [
                     ("Wed", 60, "WRITE", None, "Review every mistake from the exams. Retake prep if needed."),
                     ("Thu", 60, "WRITE", None, "Module retrospective: what worked, what to change next module."),
                     ("Fri", 60, "EVAL", None, "**Project defense & code review with Claude** → mastery-gate decision (unlock next module)."),

@@ -183,7 +183,7 @@ Godot install: **Godot 4.7.2 is installed in `Engine/`** (portable, SHA-512 veri
 
 ### 6.2 Grading (v1, APPROVED 2026-11-28)
 Weekly evaluations **20%** · Module final exams M1–M8 **20%** · Module projects M1–M7 **25%** · M8 Capstone **15%** · Final Total Evaluation **20%**. Mastery gate: ≥70% on each module final plus a passing project to unlock the next module; retakes allowed (rules TBD in the syllabus).
-**Exam splits (2026-11-29):** module final practical/written by tier: 60/40 M1, M3 (concept) · 65/35 M6 (balanced) · 70/30 M2, M4, M5, M7, M8 (hands-on). Gate also needs ≥ 50% on the written part. Final Total Evaluation 50/35/15 (practical/written/oral). Net course split ≈ 66% practical, 22% theory, 12% process/oral.
+**Exam splits (2026-11-29):** module final practical/written by tier: 60/40 M1, M3 (concept) · 65/35 M6 (balanced) · 70/30 M2, M4, M5, M7, M8 (hands-on). Gate also needs ≥ 50% on the written part. Final Total Evaluation 50/35/15 (practical/written/oral). Weekly evals: per-week mix from the week's theory share of study time (≥ 33% → quiz 50/task 30; < 20% → 30/50; else 40/40; process always 20), with overrides in `EVAL_MIX_OVERRIDES`: 13 theory / 15 balanced / 17 hands-on weeks. Exam timetables also differ by tier (hands-on adds a Tue debug-and-extend practical). Net course split ≈ 66% practical, 22% theory, 12% process/oral.
 
 ---
 

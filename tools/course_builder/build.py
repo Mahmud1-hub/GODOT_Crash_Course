@@ -27,6 +27,8 @@ ROOT = HERE.parent.parent
 sys.path.insert(0, str(HERE))
 
 from course_data import START, DAYS, DAY_BUDGET, STRATEGIES, MODULES as M12, BUFFER_1  # noqa: E402
+from course_data import (EXAM_TIERS, MODULE_TIER, MODULE_TIER_WHY, EVAL_MIXES, EVAL_THEORY_STRATEGIES,  # noqa: E402
+                         EVAL_MIX_THRESHOLDS, EVAL_MIX_OVERRIDES)
 from course_data_m3_m5 import M3, M4, M5, BUFFER_2  # noqa: E402
 from course_data_m6_m8 import M6, M7, M8, BUFFER_3, GAP_1, GAP_2, FINAL  # noqa: E402
 from resources_data import RES, REVIEWED_NOT_USED  # noqa: E402
@@ -60,8 +62,19 @@ def build_sequence():
         if w["kind"] == "teach":
             k += 1
             w["eval_no"] = k
-            w["plan"] = [(d, m, s, r, (f"**Weekly evaluation {k}**: {w['eval_focus']}. Quiz + practical micro-task + reflection."
+            key = f"{w['module']}.{w['mweek']}"
+            study = [(m, s) for (d, m, s, r, t) in w["plan"] if s not in ("EVAL", "EXAM")]
+            share = sum(m for m, s in study if s in EVAL_THEORY_STRATEGIES) / max(1, sum(m for m, s in study))
+            hi, lo = EVAL_MIX_THRESHOLDS
+            auto = "theory" if share >= hi else ("handson" if share < lo else "balanced")
+            w["eval_mix"] = EVAL_MIX_OVERRIDES.get(key, auto)
+            w["theory_share"] = share
+            x = EVAL_MIXES[w["eval_mix"]]
+            w["plan"] = [(d, m, s, r, (f"**Weekly evaluation {k}** ({x['name']}: quiz {x['quiz']}% · micro-task {x['task']}% · process {x['process']}%): {w['eval_focus']}."
                                         if s == "EVAL" else t)) for (d, m, s, r, t) in w["plan"]]
+    unknown = [k for k in EVAL_MIX_OVERRIDES if k not in {f"{w['module']}.{w['mweek']}" for w in seq if w["kind"] == "teach"}]
+    if unknown:
+        raise SystemExit(f"EVAL_MIX_OVERRIDES has unknown week keys: {unknown}")
     # one display order everywhere (Sat → Fri, stable inside a day), and a stable key for roles_data
     counters = {}
     for w in seq:
@@ -310,6 +323,29 @@ def plan_table(w, link=True):
             + "".join(rows) + "</tbody></table></div>")
 
 
+
+def exam_tier_table():
+    rows = "".join(
+        f'<tr><td>M{n} {esc(next(m["title"] for m in MODULES if m["n"] == n).split(":")[0])}</td>'
+        f'<td>{EXAM_TIERS[t]["name"]}</td><td>{EXAM_TIERS[t]["practical"]}% · {EXAM_TIERS[t]["p_time"]}</td>'
+        f'<td>{EXAM_TIERS[t]["written"]}% · {EXAM_TIERS[t]["w_time"]}</td><td>{esc(MODULE_TIER_WHY[n])}</td></tr>'
+        for n, t in sorted(MODULE_TIER.items()))
+    return ('<div class="tablewrap"><table><thead><tr><th>Module</th><th>Tier</th><th>Practical (weight · time)</th>'
+            '<th>Written (weight · time)</th><th>Why</th></tr></thead><tbody>' + rows + '</tbody></table></div>')
+
+
+def eval_mix_table():
+    hi, lo = EVAL_MIX_THRESHOLDS
+    rule = {"theory": f"theory is &ge; {int(hi*100)}% of the week's study time",
+            "balanced": "in between", "handson": f"theory is &lt; {int(lo*100)}% of study time"}
+    rows = "".join(f'<tr><td><strong>{x["name"]}</strong></td><td>{x["quiz"]}% · ~{x["q_min"]} min</td>'
+                   f'<td>{x["task"]}% · ~{x["t_min"]} min</td><td>{x["process"]}%</td><td>{rule[k]}</td></tr>'
+                   for k, x in EVAL_MIXES.items())
+    return ('<div class="tablewrap"><table><thead><tr><th>Mix</th><th>A quiz</th><th>B micro-task</th><th>C process</th>'
+            '<th>Used when</th></tr></thead><tbody>' + rows + '</tbody></table></div>'
+            '<p class="small muted">Theory time = READ, SKIM, WATCH, DESIGN and WRITE activities. A few weeks whose ideas run deeper '
+            'than their reading time shows (for example the architecture patterns and procedural generation) are set by hand.</p>')
+
 def grading_html():
     return """
 <h2 id="grading">Evaluation, grading and certificate</h2>
@@ -325,25 +361,18 @@ def grading_html():
 <p class="card"><strong>Final grade</strong> = 0.20 × (average of your best 42 weekly scores) + 0.20 × (average of 8 module finals) + 0.25 × (average of 7 projects) + 0.15 × capstone + 0.20 × Final Total Evaluation. Every score is out of 100.</p>
 
 <h3>Weekly evaluation (every Friday, 60 min)</h3>
-<ul><li><strong>Part A, concept quiz (40%)</strong>: 10–15 questions (multiple choice, short answer, "predict the output", "find the bug").</li>
-<li><strong>Part B, practical micro-task (40%)</strong>: a tiny GDScript/Godot task with automated tests (25–30 min).</li>
-<li><strong>Part C, process (20%)</strong>: stages done on time, session-log quality, attendance that week.</li></ul>
+<ul><li><strong>Part A, concept quiz</strong>: multiple choice, short answer, "predict the output", "find the bug".</li>
+<li><strong>Part B, practical micro-task</strong>: a tiny GDScript/Godot task with automated tests.</li>
+<li><strong>Part C, process (always 20%)</strong>: stages done on time, session-log quality, attendance that week.</li></ul>
+<p><strong>The A/B mix changes with the week's topic</strong>, so the evaluation tests what that week actually needed. Each week guide and the schedule show its mix.</p>
+""" + eval_mix_table() + """
 <p>Claude runs the evaluation in session when you say <em>"start weekly evaluation"</em>, grades it, and records it in <code>EvaluationsandCertificates/Weekly/</code> and the Gradebook. <strong>Your 3 lowest weekly scores are dropped</strong> (life happens). Weekly evaluations can't be retaken.</p>
 
 <h3>Module final (exam week)</h3>
-<ul><li><strong>Practical exam</strong>, Sunday, 3 h timed: build a feature from a spec with tests. Official docs allowed; tutorials and AI help are not.</li>
-<li><strong>Written exam</strong>, Monday and Tuesday, 2 × 1 h: concepts, code reading, find-the-bug, one design question.</li></ul>
+<ul><li><strong>Practical exam</strong>: Sunday, 3 h timed: build a feature from a spec with tests. Hands-on and balanced modules add a Tuesday <em>debug-and-extend</em> part (fix seeded bugs in a provided project, then add a small feature). Official docs allowed; tutorials and AI help are not.</li>
+<li><strong>Written exam</strong>: Monday (and Tuesday in concept modules): concepts, code reading, find-the-bug, one design question.</li></ul>
 <p>The split depends on the module (approved 2026-11-29). Modules built on ideas you must truly understand keep more theory. Modules about building features weigh hands-on work more. In hands-on modules the written papers lean on applied questions (code reading, find-the-bug, predict-the-output) rather than definitions.</p>
-<div class="tablewrap"><table><thead><tr><th>Module</th><th>Tier</th><th>Practical</th><th>Written</th><th>Why</th></tr></thead><tbody>
-<tr><td>M1 Foundations</td><td>Concept</td><td>60%</td><td>40%</td><td>GDScript fundamentals, the game loop and vectors underpin every later module</td></tr>
-<tr><td>M2 2D Gameplay Core</td><td>Hands-on</td><td>70%</td><td>30%</td><td>Movement, animation, tilemaps and combat are learned by building</td></tr>
-<tr><td>M3 Architecture</td><td>Concept</td><td>60%</td><td>40%</td><td>Patterns (State, Command, event bus, data-driven design) can be copied without being understood</td></tr>
-<tr><td>M4 RPG Systems I</td><td>Hands-on</td><td>70%</td><td>30%</td><td>Applies M3's architecture to concrete systems</td></tr>
-<tr><td>M5 Turn-Based Combat</td><td>Hands-on</td><td>70%</td><td>30%</td><td>A tested battle engine; the formulas are checked in the practical too</td></tr>
-<tr><td>M6 Life-Sim + Procgen</td><td>Balanced</td><td>65%</td><td>35%</td><td>Procedural-generation algorithms need theory; life-sim systems are hands-on</td></tr>
-<tr><td>M7 Polish and Platforms</td><td>Hands-on</td><td>70%</td><td>30%</td><td>Juice, shaders, tools, profiling and export are practical skills</td></tr>
-<tr><td>M8 Capstone</td><td>Hands-on</td><td>70%</td><td>30%</td><td>Shipping your own game</td></tr>
-</tbody></table></div>
+""" + exam_tier_table() + """
 <p class="card"><strong>Theory floor:</strong> whatever the split, you need <strong>at least 50% on the written part</strong> to pass a module's mastery gate, so theory can't be skipped.</p>
 
 <h3>Module project rubric (submitted Saturday of exam week, 23:59)</h3>
@@ -771,6 +800,10 @@ def build_week_guides(seq):
         lines = [f"# Week {w['n']}: {md_plain(w['title'])}", "",
                  f"**{fmt_date(w['start'])} → {fmt_date(w['end'])}**" + (f" · Module {w['module']}, week {w['mweek']}" if w['module'] else "") +
                  f" · Project: {w['stages']} · Evaluation: {w['eval_focus']}", "", f"> **The big idea:** {md_plain(w['big'])}", ""]
+        if w.get("eval_mix"):
+            x = EVAL_MIXES[w["eval_mix"]]
+            lines += [f"> **Friday evaluation mix: {x['name']}**: quiz {x['quiz']}% (~{x['q_min']} min) · micro-task {x['task']}% (~{x['t_min']} min) · process {x['process']}%. "
+                      f"(This week is {round(w['theory_share']*100)}% theory by study time.)", ""]
         if w["concepts"]:
             lines += ["## Concepts and sub-concepts", ""] + [f"- {md_plain(c)}" for c in w["concepts"]] + [""]
         if w["groups"]:
@@ -853,7 +886,7 @@ def build_attendance(seq):
             date = w["start"] + timedelta(days=i)
             t = plan_type[d]
             if w["kind"] == "exam":
-                t = {"Sun": "🎓 Practical exam", "Mon": "🎓 Written exam", "Tue": "🎓 Written exam", "Fri": "🎓 Project defense"}.get(d, t)
+                t = {"Sun": "🎓 Practical exam", "Mon": "🎓 Written exam", "Tue": "🎓 Exam part 2", "Fri": "🎓 Project defense"}.get(d, t)
             if w["kind"] == "final":
                 t = "🏁 Final evaluation"
             mark = "H" if w["kind"] in ("buffer", "gap") else ""

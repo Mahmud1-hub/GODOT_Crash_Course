@@ -99,7 +99,7 @@
 | 2027-01-09 | Sat | 🔨 Build | 3.5 | |  | | |
 | 2027-01-10 | Sun | 🎓 Practical exam | 3.5 | |  | | |
 | 2027-01-11 | Mon | 🎓 Written exam | 1 | |  | | |
-| 2027-01-12 | Tue | 🎓 Written exam | 1 | |  | | |
+| 2027-01-12 | Tue | 🎓 Exam part 2 | 1 | |  | | |
 | 2027-01-13 | Wed | 📖 Theory | 1 | |  | | |
 | 2027-01-14 | Thu | 🎨 Art | 1 | |  | | |
 | 2027-01-15 | Fri | 🎓 Project defense | 1 | |  | | |
@@ -187,7 +187,7 @@
 | 2027-02-20 | Sat | 🔨 Build | 3.5 | |  | | |
 | 2027-02-21 | Sun | 🎓 Practical exam | 3.5 | |  | | |
 | 2027-02-22 | Mon | 🎓 Written exam | 1 | |  | | |
-| 2027-02-23 | Tue | 🎓 Written exam | 1 | |  | | |
+| 2027-02-23 | Tue | 🎓 Exam part 2 | 1 | |  | | |
 | 2027-02-24 | Wed | 📖 Theory | 1 | |  | | |
 | 2027-02-25 | Thu | 🎨 Art | 1 | |  | | |
 | 2027-02-26 | Fri | 🎓 Project defense | 1 | |  | | |
@@ -293,7 +293,7 @@
 | 2027-04-10 | Sat | 🔨 Build | 3.5 | |  | | |
 | 2027-04-11 | Sun | 🎓 Practical exam | 3.5 | |  | | |
 | 2027-04-12 | Mon | 🎓 Written exam | 1 | |  | | |
-| 2027-04-13 | Tue | 🎓 Written exam | 1 | |  | | |
+| 2027-04-13 | Tue | 🎓 Exam part 2 | 1 | |  | | |
 | 2027-04-14 | Wed | 📖 Theory | 1 | |  | | |
 | 2027-04-15 | Thu | 🎨 Art | 1 | |  | | |
 | 2027-04-16 | Fri | 🎓 Project defense | 1 | |  | | |
@@ -395,7 +395,7 @@
 | 2027-05-29 | Sat | 🔨 Build | 3.5 | |  | | |
 | 2027-05-30 | Sun | 🎓 Practical exam | 3.5 | |  | | |
 | 2027-05-31 | Mon | 🎓 Written exam | 1 | |  | | |
-| 2027-06-01 | Tue | 🎓 Written exam | 1 | |  | | |
+| 2027-06-01 | Tue | 🎓 Exam part 2 | 1 | |  | | |
 | 2027-06-02 | Wed | 📖 Theory | 1 | |  | | |
 | 2027-06-03 | Thu | 🎨 Art | 1 | |  | | |
 | 2027-06-04 | Fri | 🎓 Project defense | 1 | |  | | |
@@ -515,7 +515,7 @@
 | 2027-07-24 | Sat | 🔨 Build | 3.5 | |  | | |
 | 2027-07-25 | Sun | 🎓 Practical exam | 3.5 | |  | | |
 | 2027-07-26 | Mon | 🎓 Written exam | 1 | |  | | |
-| 2027-07-27 | Tue | 🎓 Written exam | 1 | |  | | |
+| 2027-07-27 | Tue | 🎓 Exam part 2 | 1 | |  | | |
 | 2027-07-28 | Wed | 📖 Theory | 1 | |  | | |
 | 2027-07-29 | Thu | 🎨 Art | 1 | |  | | |
 | 2027-07-30 | Fri | 🎓 Project defense | 1 | |  | | |
@@ -617,7 +617,7 @@
 | 2027-09-11 | Sat | 🔨 Build | 3.5 | |  | | |
 | 2027-09-12 | Sun | 🎓 Practical exam | 3.5 | |  | | |
 | 2027-09-13 | Mon | 🎓 Written exam | 1 | |  | | |
-| 2027-09-14 | Tue | 🎓 Written exam | 1 | |  | | |
+| 2027-09-14 | Tue | 🎓 Exam part 2 | 1 | |  | | |
 | 2027-09-15 | Wed | 📖 Theory | 1 | |  | | |
 | 2027-09-16 | Thu | 🎨 Art | 1 | |  | | |
 | 2027-09-17 | Fri | 🎓 Project defense | 1 | |  | | |
@@ -723,7 +723,7 @@
 | 2027-10-30 | Sat | 🔨 Build | 3.5 | |  | | |
 | 2027-10-31 | Sun | 🎓 Practical exam | 3.5 | |  | | |
 | 2027-11-01 | Mon | 🎓 Written exam | 1 | |  | | |
-| 2027-11-02 | Tue | 🎓 Written exam | 1 | |  | | |
+| 2027-11-02 | Tue | 🎓 Exam part 2 | 1 | |  | | |
 | 2027-11-03 | Wed | 📖 Theory | 1 | |  | | |
 | 2027-11-04 | Thu | 🎨 Art | 1 | |  | | |
 | 2027-11-05 | Fri | 🎓 Project defense | 1 | |  | | |
@@ -839,7 +839,7 @@
 | 2027-12-25 | Sat | 🔨 Build | 3.5 | |  | | |
 | 2027-12-26 | Sun | 🎓 Practical exam | 3.5 | |  | | |
 | 2027-12-27 | Mon | 🎓 Written exam | 1 | |  | | |
-| 2027-12-28 | Tue | 🎓 Written exam | 1 | |  | | |
+| 2027-12-28 | Tue | 🎓 Exam part 2 | 1 | |  | | |
 | 2027-12-29 | Wed | 📖 Theory | 1 | |  | | |
 | 2027-12-30 | Thu | 🎨 Art | 1 | |  | | |
 | 2027-12-31 | Fri | 🎓 Project defense | 1 | |  | | |
