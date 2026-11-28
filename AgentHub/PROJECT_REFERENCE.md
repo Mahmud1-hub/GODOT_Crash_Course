@@ -183,6 +183,7 @@ Godot install: **Godot 4.7.2 is installed in `Engine/`** (portable, SHA-512 veri
 
 ### 6.2 Grading (v1, APPROVED 2026-11-28)
 Weekly evaluations **20%** · Module final exams M1–M8 **20%** · Module projects M1–M7 **25%** · M8 Capstone **15%** · Final Total Evaluation **20%**. Mastery gate: ≥70% on each module final plus a passing project to unlock the next module; retakes allowed (rules TBD in the syllabus).
+**Exam splits (2026-11-29):** module final practical/written by tier: 60/40 M1, M3 (concept) · 65/35 M6 (balanced) · 70/30 M2, M4, M5, M7, M8 (hands-on). Gate also needs ≥ 50% on the written part. Final Total Evaluation 50/35/15 (practical/written/oral). Net course split ≈ 66% practical, 22% theory, 12% process/oral.
 
 ---
 
@@ -199,3 +200,4 @@ Weekly evaluations **20%** · Module final exams M1–M8 **20%** · Module proje
 - **2026-11-28**: Testing framework: **GUT 9.7.1** (over GdUnit4: explicit 4.7 support, simpler). M01 "Harvest Rush" starter released with stages 1–4 (22 tests, verified on the passing, failing and parse-error paths). CI green on GitHub Actions.
 - **2026-11-28**: Research: all links in Rimon's notes reviewed (18 rejected with reasons); 172 resources catalogued; YouTube titles, lengths and dates from yt-dlp; Godot 3-era videos labelled "concept only"; chapter timestamps used to assign exact segments to days.
 - **2026-11-28**: **Course v1.0 generated**: 59 weeks (5 Dec 2026 → 21 Jan 2028), 632 dated activities, 136 resources scheduled, Syllabus.pdf (102 pp), Schedule.pdf (30 pp), schedule and resources webpages, 59 week guides, book list, full attendance register. Grading details fixed: best 42 of 45 weekly evals count; final retake capped at 80%, project resubmission at 85%; Distinction = ≥ 90 plus ≥ 90% attendance.
+- **2026-11-29**: Rimon asked for a more practical exam split. Module finals are now tiered (60/40 concept M1/M3, 65/35 M6, 70/30 hands-on M2/M4/M5/M7/M8) with a ≥ 50% written floor for the gate; Final Total Evaluation 50/35/15.

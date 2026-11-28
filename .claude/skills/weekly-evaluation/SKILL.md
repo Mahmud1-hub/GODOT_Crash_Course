@@ -30,4 +30,4 @@ The format and weights are defined in the syllabus (§ Evaluation). **Never reve
 ## Module exams (exam week)
 - Practical (Sunday, 3 h): a feature spec + tests, built in a fresh project folder `EvaluationsandCertificates/Module_Exams/Mnn_practical/`.
 - Written (Mon + Tue, 1 h each): concepts, code reading, find-the-bug, one design/architecture question.
-- Final = practical 60% + written 40%. Mastery gate: ≥ 70% plus a passing project (rubric in the syllabus). Record in `Module_Exams/` and the Gradebook.
+- Final = practical/written by module tier: **60/40** M1, M3 (concept) · **65/35** M6 (balanced) · **70/30** M2, M4, M5, M7, M8 (hands-on). In 70/30 modules, write applied questions (code reading, find-the-bug, predict-the-output) rather than definitions. Mastery gate: final ≥ 70% **and written part ≥ 50%**, plus a passing project (rubric in the syllabus). Record in `Module_Exams/` and the Gradebook.

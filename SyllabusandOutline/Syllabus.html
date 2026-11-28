@@ -82,10 +82,10 @@ input[type=search]{font:inherit;padding:8px 12px;border-radius:8px;border:1px so
 <div class="tablewrap"><table>
 <thead><tr><th>Component</th><th>What</th><th>Count</th><th>Weight</th><th>Each counts</th></tr></thead><tbody>
 <tr><td><strong>Weekly evaluations</strong></td><td>Every teaching-week Friday (60 min)</td><td>45 (best 42 count)</td><td><strong>20%</strong></td><td>≈ 0.48%</td></tr>
-<tr><td><strong>Module final exams</strong></td><td>Practical (3 h) 60% + written (2 × 1 h) 40%</td><td>8</td><td><strong>20%</strong></td><td>2.5%</td></tr>
+<tr><td><strong>Module final exams</strong></td><td>Practical (3 h) + written (2 × 1 h), split 60/40, 65/35 or 70/30 by module (see below)</td><td>8</td><td><strong>20%</strong></td><td>2.5%</td></tr>
 <tr><td><strong>Module projects</strong></td><td>M1–M7 staged projects</td><td>7</td><td><strong>25%</strong></td><td>≈ 3.57%</td></tr>
 <tr><td><strong>Capstone</strong></td><td>M8 vertical slice, shipped</td><td>1</td><td><strong>15%</strong></td><td>15%</td></tr>
-<tr><td><strong>Final Total Evaluation</strong></td><td>Week 59: practical 45% + written 40% + oral 15%</td><td>1</td><td><strong>20%</strong></td><td>20%</td></tr>
+<tr><td><strong>Final Total Evaluation</strong></td><td>Week 59: practical 50% + written 35% + oral 15%</td><td>1</td><td><strong>20%</strong></td><td>20%</td></tr>
 </tbody></table></div>
 <p class="card"><strong>Final grade</strong> = 0.20 × (average of your best 42 weekly scores) + 0.20 × (average of 8 module finals) + 0.25 × (average of 7 projects) + 0.15 × capstone + 0.20 × Final Total Evaluation. Every score is out of 100.</p>
 
@@ -96,8 +96,20 @@ input[type=search]{font:inherit;padding:8px 12px;border-radius:8px;border:1px so
 <p>Claude runs the evaluation in session when you say <em>"start weekly evaluation"</em>, grades it, and records it in <code>EvaluationsandCertificates/Weekly/</code> and the Gradebook. <strong>Your 3 lowest weekly scores are dropped</strong> (life happens). Weekly evaluations can't be retaken.</p>
 
 <h3>Module final (exam week)</h3>
-<ul><li><strong>Practical exam (60%)</strong>, Sunday, 3 h timed: build a feature from a spec with tests. Official docs allowed; tutorials and AI help are not.</li>
-<li><strong>Written exam (40%)</strong>, Monday and Tuesday, 2 × 1 h: concepts, code reading, find-the-bug, one design question.</li></ul>
+<ul><li><strong>Practical exam</strong>, Sunday, 3 h timed: build a feature from a spec with tests. Official docs allowed; tutorials and AI help are not.</li>
+<li><strong>Written exam</strong>, Monday and Tuesday, 2 × 1 h: concepts, code reading, find-the-bug, one design question.</li></ul>
+<p>The split depends on the module (approved 2026-11-29). Modules built on ideas you must truly understand keep more theory. Modules about building features weigh hands-on work more. In hands-on modules the written papers lean on applied questions (code reading, find-the-bug, predict-the-output) rather than definitions.</p>
+<div class="tablewrap"><table><thead><tr><th>Module</th><th>Tier</th><th>Practical</th><th>Written</th><th>Why</th></tr></thead><tbody>
+<tr><td>M1 Foundations</td><td>Concept</td><td>60%</td><td>40%</td><td>GDScript fundamentals, the game loop and vectors underpin every later module</td></tr>
+<tr><td>M2 2D Gameplay Core</td><td>Hands-on</td><td>70%</td><td>30%</td><td>Movement, animation, tilemaps and combat are learned by building</td></tr>
+<tr><td>M3 Architecture</td><td>Concept</td><td>60%</td><td>40%</td><td>Patterns (State, Command, event bus, data-driven design) can be copied without being understood</td></tr>
+<tr><td>M4 RPG Systems I</td><td>Hands-on</td><td>70%</td><td>30%</td><td>Applies M3's architecture to concrete systems</td></tr>
+<tr><td>M5 Turn-Based Combat</td><td>Hands-on</td><td>70%</td><td>30%</td><td>A tested battle engine; the formulas are checked in the practical too</td></tr>
+<tr><td>M6 Life-Sim + Procgen</td><td>Balanced</td><td>65%</td><td>35%</td><td>Procedural-generation algorithms need theory; life-sim systems are hands-on</td></tr>
+<tr><td>M7 Polish and Platforms</td><td>Hands-on</td><td>70%</td><td>30%</td><td>Juice, shaders, tools, profiling and export are practical skills</td></tr>
+<tr><td>M8 Capstone</td><td>Hands-on</td><td>70%</td><td>30%</td><td>Shipping your own game</td></tr>
+</tbody></table></div>
+<p class="card"><strong>Theory floor:</strong> whatever the split, you need <strong>at least 50% on the written part</strong> to pass a module's mastery gate, so theory can't be skipped.</p>
 
 <h3>Module project rubric (submitted Saturday of exam week, 23:59)</h3>
 <div class="tablewrap"><table><thead><tr><th>Criterion</th><th>Weight</th><th>How it's judged</th></tr></thead><tbody>
@@ -108,15 +120,15 @@ input[type=search]{font:inherit;padding:8px 12px;border-radius:8px;border:1px so
 </tbody></table></div>
 
 <h3>Mastery gate, retakes and late work</h3>
-<ul><li><strong>Gate:</strong> to unlock the next module you need <strong>≥ 70% on the module final</strong> and a <strong>passing project</strong> (all required stage tests green and rubric ≥ 70%).</li>
+<ul><li><strong>Gate:</strong> to unlock the next module you need <strong>≥ 70% on the module final</strong> (with ≥ 50% on its written part) and a <strong>passing project</strong> (all required stage tests green and rubric ≥ 70%).</li>
 <li><strong>Retake (final exam):</strong> one retake, inside the next buffer week or within 7 days. The higher score counts, <strong>capped at 80%</strong>.</li>
 <li><strong>Resubmission (project):</strong> one resubmission within 7 days, <strong>capped at 85%</strong>.</li>
 <li><strong>Late project:</strong> −10% per day, up to 3 days; after that it counts as a resubmission.</li>
 <li>If a gate still isn't passed, the next module starts anyway, but the gate must be cleared before that module's exam (no silent gaps).</li></ul>
 
 <h3>Final Total Evaluation (Week 59, after a 2-week gap)</h3>
-<ul><li><strong>Practical (45%)</strong>: two 3.5 h sessions (Sat + Sun) building and extending a small RPG feature set from a spec.</li>
-<li><strong>Written (40%)</strong>: three 1 h papers (M1–M3, M4–M6, M7–M8 + a design essay).</li>
+<ul><li><strong>Practical (50%)</strong>: two 3.5 h sessions (Sat + Sun) building and extending a small RPG feature set from a spec.</li>
+<li><strong>Written (35%)</strong>: three 1 h papers (M1–M3, M4–M6, M7–M8 + a design essay).</li>
 <li><strong>Oral defence (15%)</strong>: walk Claude through your capstone code and design decisions.</li></ul>
 
 <h3>Grades and certificate</h3>

@@ -12,4 +12,5 @@
 - Open risks: none
 - System: 5 agents + 9 on-demand skills + scripts (registry AgentHub/SKILLS.md)
 - Resources: every use labelled Primary / Supplement / Reference per topic (tools/course_builder/roles_data.py, build-enforced); policy: books paid OK, everything else free-first (paid = Supplement only)
+- Exam splits tiered 2026-11-29: 60/40 M1,M3 · 65/35 M6 · 70/30 M2,M4,M5,M7,M8; written ≥ 50% for gate; FTE 50/35/15
 - Last agent activity: 2026-11-29 materials-creator resource roles (see agent_log)
