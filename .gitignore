@@ -8,7 +8,6 @@ android/build/
 
 # Builds / exports
 builds/
-exports/
 *.exe
 *.pck
 *.apk
@@ -24,3 +23,15 @@ desktop.ini
 # Secrets / local Claude settings
 .env
 .claude/settings.local.json
+
+# Local Godot engine (binaries are >100 MB, over GitHub's limit; README stays tracked)
+Engine/*
+!Engine/README.md
+
+# Export builds
+Exports/*
+!Exports/README.md
+
+# Third-party transcripts (copyrighted; kept local only, repo is public)
+Other_Materials/Transcripts/*
+!Other_Materials/Transcripts/README.md

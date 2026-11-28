@@ -36,6 +36,7 @@ The original brief is `Master_Prompt.txt`, which takes precedence. Do not edit i
    - a clear list of concepts and sub-concepts
    - **all resources** (books and internet, linked or named)
    - a **strategy** for how to approach it
+   - **Resource-listing rule (Rimon, 2026-11-28): never miss a resource.** For every resource, state **when it's used** (module/week/topic), **how much time** to give it (hours, or which chapters/episodes), the **strategy** (skim, deep read, code along, watch at 1.5×, reference only…), and the **order** to take resources in. This applies to the syllabus PDF, the resources webpage, and every topic page.
    - **how its evaluation will take place**
 5. **Weekly evaluations**, every week.
 6. **A final exam at the end of each module**, plus a **module project** submitted during that final-exam period. Modules are heavily hands-on.
@@ -65,8 +66,8 @@ Researched: catalog, homepage, docs ("How challenges work", "Debug test failures
 
 **Deliberate differences:** CodeCrafters assumes proficient developers. Rimon is a beginner, so every stage group is preceded by **fundamentals first** (short theory → video demo → build), which is how Rimon reads the method. Game *feel* (animation, juice, design) can't be unit-tested, so those stages use a **playtest checklist + rubric + a short GIF/video** submission instead.
 
-### 2.2 Advanced Nine: partially researched
-Videos: "How To Make A Big Game (Alone)" and "I MADE A Big Game (Alone)" (channel @advancenine). **Only the titles were accessible**, not the content or transcripts. Waiting on Rimon's takeaways (see `Emergencies/ACTION_ITEMS.md`). Until then, the inferred theme is: a big game made solo, with scope management, reusable systems, and pipelines.
+### 2.2 Advanced Nine: researched from full transcripts (yt-dlp, 2026-11-28)
+Full analysis: **`Other_Materials/AdvancedNine_Takeaways.md`** (12 lessons → Godot equivalents → modules). Transcripts are local only in `Other_Materials/Transcripts/` (git-ignored; copyright). Core philosophy, adopted course-wide: **"build the right systems so the game can build itself"**. Grow one system at a time from a playable core; one grid; noise for variety; build editor tools for repeated work; shaders and normal maps over hand-painting; **world visuals driven by gameplay data**; **simulated, not scripted** (interlocking loops); counters/trade-offs; pooling, data-oriented bulk systems, flow fields, and off-screen culling (only when profiling says so); playtest to find tedium; ship with Steam page, wishlists, demo, and reviews; daily consistency. He uses Unity, so always translate to Godot.
 
 ### 2.3 Engine version
 Current stable is **Godot 4.7.2** (18 Aug 2026), and the docs `stable` branch is 4.7. **4.8 RC 1** came out on 27 Nov 2026. **Decision:** the course targets **Godot 4.7.x (standard, GDScript, not .NET)**. Move to **4.8 once it's stable** and re-check any API differences in the materials.
@@ -79,6 +80,7 @@ Current stable is **Godot 4.7.2** (18 Aug 2026), and the docs `stable` branch is
 |---|---|---|---|---|
 | 0 | Action tracker | Markdown | `Emergencies/ACTION_ITEMS.md` | **Live**, update every session |
 | 1 | Interview with Rimon → duration calc | conversation → §6 | CLAUDE.md | **Done**, approved |
+| 1a | Local Godot install, folder structure, session/attendance system | files | `Engine/`, `Projects/`, `Sessions/`, `Attendance/` … | **Done** 2026-11-28 |
 | 2 | Syllabus and outline (full program overview, read before starting) | **PDF** | `SyllabusandOutline/` | Not started |
 | 3 | Schedule | **PDF** | `ScheduleandStrategies/` | Not started (after discussion is finalized) |
 | 4 | Schedule webpage (each module's schedule) | **Webpage** | `ScheduleandStrategies/` | Not started (after discussion is finalized) |
@@ -95,13 +97,20 @@ Order of work: **interview → research → design curriculum (agree with Rimon)
 | Folder | Purpose |
 |---|---|
 | `Master_Prompt.txt` | The original brief (read-only) |
-| `Notes/LinksandStuffs.txt` | Rimon's curated links and channels to research (Clear Code, Brackeys, GDQuest, HeartBeast, DustyTrails, CodingQuest, freeCodeCamp, and others) |
+| `Engine/` | **Godot 4.7.2 portable** (`_sc_` self-contained mode, settings in `Engine/editor_data/`). Binaries are git-ignored (>100 MB); only README is tracked. Headless CLI: `Engine/Godot_v4.7.2-stable_win64_console.exe` |
+| `Projects/` | Godot projects: `00_Sandbox` (ungraded playground) plus `M01_…` to `M08_…` (one staged project per module, all in this repo so tests can run on push) |
+| `Sessions/YYYY/MM/YYYY-MM-DD.md` | Rimon's daily raw logs (one file per day; `_TEMPLATE.md`). Claude formats them after each session, keeping the raw text verbatim in a `<details>` block, with the marker `<!-- formatted-by-claude -->` |
+| `Attendance/` | Bootcamp attendance: `README.md` (policy), `Attendance_Register.md` (daily marks; Module 1 weeks prefilled) |
+| `Notes/` | Rimon's own notes. `LinksandStuffs.txt` = curated links and channels to research (Clear Code, Brackeys, GDQuest, HeartBeast, DustyTrails, CodingQuest, freeCodeCamp, and others) |
 | `SyllabusandOutline/` | Syllabus/outline PDF and its source |
 | `ScheduleandStrategies/` | Schedule PDF, schedule webpage, study strategies |
-| `EvaluationsandCertificates/` | Weekly evals, module exams, grading scheme, certificate, Rimon's marks |
+| `EvaluationsandCertificates/` | `Gradebook.md`, `Weekly/`, `Module_Exams/`, `Project_Reviews/`, `Final_Total_Evaluation/`, `Certificates/` |
 | `Book_listings/` | Books and reading lists |
-| `Other_Materials/` | Resources webpage and misc. supporting material |
-| `Assets/` | Art/audio/fonts used for course pages or projects |
+| `Other_Materials/` | Resources webpage and supporting research (`AdvancedNine_Takeaways.md`; `Transcripts/` is local only) |
+| `Assets/` | `Art/` (Rimon's pixel art sources), `Audio/`, `Fonts/`, `Third_Party/` (asset packs, **always with license**) |
+| `Devlog/` | Public-facing progress posts (devlog habit from M1, for M8 shipping) |
+| `Exports/` | Game builds (git-ignored) |
+| `.claude/skills/end-session/` | The `/end-session` routine (see §5) |
 | `Emergencies/` | **Action tracker** (`ACTION_ITEMS.md`): anything needed, due, or left out to complete, for both Rimon and Claude, with very to-the-point guided suggestions. **Keep it current every session.** |
 
 ---
@@ -115,6 +124,9 @@ Order of work: **interview → research → design curriculum (agree with Rimon)
    - Commit messages end with the Co-Authored-By line required by the harness.
 4. **Quality bar: "show your best work."** Course content must be accurate for the **current stable Godot 4.x**. Verify against the official docs (https://docs.godotengine.org/en/stable/) rather than memory, and check that links are live before listing them.
 5. Generated PDFs and webpages should keep their **source** (HTML/Markdown) in the repo so they can be regenerated after edits.
+6. **After every study session** (Rimon says "session done" or runs `/end-session`), follow `.claude/skills/end-session/SKILL.md`: review all folders → **format Rimon's raw log** (keep the raw text verbatim) → review and test the work → **mark attendance** → update ACTION_ITEMS/Gradebook/CLAUDE.md/memory → **commit and push**.
+7. **Attendance** is taken daily, bootcamp style (policy in `Attendance/README.md`): P/L/A/E/H marks; ≥80% overall is required for the certificate. It's a certificate requirement, not a grade weight.
+8. **Copyright:** the repo is **public**. Never commit third-party transcripts, paid course material, or book PDFs. Write summaries and links instead.
 
 ---
 
@@ -137,7 +149,7 @@ Interview conducted **2026-11-28**.
 | Shipping scope | **Full**: export, Steam/itch.io, store page, marketing, devlogs, portfolio | Shipping is a real part of Module 8 (and earlier devlog habits) |
 | Weekly evaluation day | **Friday** | Course week runs **Saturday → Friday**: long build sessions open the week, evaluation closes it |
 
-Godot install status: not on PATH, to be confirmed (setup happens in Module 1, Week 1).
+Godot install: **Godot 4.7.2 is installed in `Engine/`** (portable, SHA-512 verified, 2026-11-28). Rimon will use it from there.
 
 ### 6.1 Duration calculation (v1, APPROVED by Rimon 2026-11-28)
 **Course start: Saturday 5 December 2026.** Course weeks run Sat → Fri. At 59 weeks the course ends around **mid/late January 2028**; exact dates go in the schedule.
@@ -173,3 +185,6 @@ Weekly evaluations **20%** · Module final exams M1–M8 **20%** · Module proje
 - **2026-11-28**: Rimon approved the v1 plan (8 modules, ~59 weeks, grading weights). Start date **Sat 5 Dec 2026**.
 - **2026-11-28**: `Emergencies/` defined as the action tracker for due and missing items, with guided suggestions.
 - **2026-11-28**: CodeCrafters method researched and adopted (§2.1): staged "build your own X" projects with automated tests. Engine target: Godot 4.7.x, moving to 4.8 when stable (§2.3).
+- **2026-11-28**: Advanced Nine transcripts fetched with yt-dlp and analysed (§2.2, `Other_Materials/AdvancedNine_Takeaways.md`).
+- **2026-11-28**: Godot 4.7.2 installed locally in `Engine/` (portable). Created `Projects/` (Sandbox + M01–M08), `Sessions/`, `Attendance/`, evaluation subfolders, `Assets/` subfolders, `Devlog/`, `Exports/`, and the `/end-session` skill. All course projects live in this one repo, so no separate project repo is needed.
+- **2026-11-28**: Rimon's rules: (a) every resource lists when, how long, strategy, and order; (b) after each session Claude reviews folders, formats raw logs, commits, and pushes; (c) daily bootcamp-style attendance.
