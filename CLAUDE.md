@@ -5,7 +5,7 @@
 ## Agent system
 - **Main session = Orchestrator & Supervisor** → follow `.claude/agents/orchestrator.md`. Sub-agents: `resource-guardian` (#1, low), `course-instructor` (#2, low), `tutor-evaluator` (#3, high), `materials-creator` (#4, high), defined in `.claude/agents/`.
 - **Shared info board:** `AgentHub/`: `COURSE_STATE.md` (live state, ≤ 30 lines), `HANDOFF_TEMPLATE.md` (every brief), `REPORT_TEMPLATE.md` (every result), `inbox/<agent>.md` (cross-agent notes), `agent_log.md`. Sub-agent memory: `.claude/agent-memory/<agent>/`.
-- A **SessionStart hook** (`tools/session/session_start.py`) injects a boot snapshot every session. Trust it before re-reading files.
+- A **SessionStart hook** (`tools/session/session_start.py`) injects a boot snapshot every session (local copy: `AgentHub/last_boot.md`, gitignored). Trust it before re-reading files.
 - Sub-agents: start from the brief + your inbox + your memory; never commit or push; end with the report template.
 
 ## Where things are

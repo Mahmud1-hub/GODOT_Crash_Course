@@ -39,3 +39,6 @@ Other_Materials/Transcripts/*
 # Python
 __pycache__/
 *.pyc
+
+# Session boot snapshot (rewritten every session)
+AgentHub/last_boot.md

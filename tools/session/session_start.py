@@ -96,7 +96,13 @@ def main():
             out.append("--- Due (🔴/🟡 from Emergencies/ACTION_ITEMS.md) ---")
             out += due[:10]
     out.append("Token rule: don't re-read files whose content is summarised above unless you need detail.")
-    print("\n".join(out))
+    text = "\n".join(out)
+    print(text)
+    try:  # local copy for Rimon to open; gitignored (changes every session)
+        (ROOT / "AgentHub" / "last_boot.md").write_text(
+            f"# Last session boot snapshot\n\n```text\n{text}\n```\n", encoding="utf-8")
+    except Exception:
+        pass
 
 
 if __name__ == "__main__":
