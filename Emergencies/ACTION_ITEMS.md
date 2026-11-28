@@ -13,7 +13,6 @@
 | | Item | Due | Guided suggestion |
 |---|---|---|---|
 | 🔴 | **Read the syllabus** | before Sat 5 Dec | `SyllabusandOutline/Syllabus.pdf`. Read at least *The programme at a glance*, *How this course teaches*, *Evaluation* and *Module 1* (about 25 pages). Skim the rest. Questions or changes → tell Claude **before** Week 1. |
-| 🟡 | **Turn on GitHub Pages** (one-time, 1 minute) | before Sat 5 Dec | GitHub → your repo → **Settings → Pages** → Source: *Deploy from a branch* → Branch: `main`, folder `/ (root)` → **Save**. After about 1 minute your hub is live at https://mahmud1-hub.github.io/GODOT_Crash_Course/. Until then, open `index.html` locally by double-clicking it. |
 | 🟡 | **Get a pixel-art editor** | Thu 10 Dec (W1) | **Aseprite** (about $20, recommended) or **Pixelorama** (free). Week 1 Thursday uses it. |
 | 🟡 | **Decide on the 3 recommended books** | W2 (Pixel Logic), W4 (Theory of Fun), W20 (Art of Game Design) | Buying them is recommended. If not, the free substitutes are listed in `Book_listings/Books.md`. |
 | 🟡 | **Open Godot once + run `check.bat`** | before Sat 5 Dec | `Engine/Godot_v4.7.2-stable_win64.exe` → Scan `Projects` → open **M01 Harvest Rush**. Then double-click `Projects/M01_Foundations/check.bat`: you should see Stage 1 "NOT YET" with hints. That's correct, and Stage 1 is your first task on Sunday. |
@@ -33,6 +32,7 @@
 | 🟢 | Re-check links each module | at each module start | Rebuild the docs if anything moved |
 
 ## Done ✅
+- 2026-11-29: **GitHub Pages live** (Rimon): hub https://mahmud1-hub.github.io/GODOT_Crash_Course/ plus the schedule and resources pages (checked: HTTP 200)
 - 2026-11-29: Repeated tasks systemized: 9 on-demand skills + scripts (attendance, link audit, new log); registry `AgentHub/SKILLS.md`
 - 2026-11-29: 5-agent system (orchestrator + 4 sub-agents), AgentHub, session boot hook, lean CLAUDE.md
 - 2026-11-28: **Course v1.0 built**: Syllabus PDF (102 pp), Schedule PDF (30 pp), schedule and resources webpages, 59 week guides, book list, hub page, full 59-week attendance register
