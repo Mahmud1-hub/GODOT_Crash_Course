@@ -1,0 +1,28 @@
+name: Stage tests
+
+on:
+  push:
+    paths:
+      - "Projects/**"
+      - "tools/ci/**"
+      - ".github/workflows/stage-tests.yml"
+  workflow_dispatch:
+
+jobs:
+  stage-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Cache Godot
+        uses: actions/cache@v4
+        with:
+          path: ~/godot
+          key: godot-4.7.2-stable-linux
+
+      - name: Install Godot 4.7.2 (checksum verified)
+        run: bash tools/ci/install_godot.sh
+
+      - name: Run stage tests
+        run: bash tools/ci/run_stage_tests.sh

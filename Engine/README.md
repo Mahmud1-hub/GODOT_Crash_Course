@@ -12,7 +12,8 @@
 - Tip: right-click the `.exe` → *Send to → Desktop (create shortcut)*, or pin it to the taskbar.
 
 ## Portable ("self-contained") mode
-The empty file `_sc_` tells Godot to keep **all editor settings, caches, and export templates in `Engine/editor_data/`** instead of `%APPDATA%`. Everything Godot-related stays inside this course folder.
+The empty file `_sc_` tells Godot to keep **all editor settings, caches, and export templates in `Engine/editor_data/`** instead of `%APPDATA%`.
+Note: games you *run* (not the editor) still keep their save data (`user://`) in `%APPDATA%\Godot\app_userdata\<project name>\`, Godot's standard location.
 
 ## Not on GitHub
 The binaries are about 180 MB, which is over GitHub's 100 MB file limit, so `Engine/` is git-ignored except this README. To reinstall, download the same version from the link above and recreate the empty `_sc_` file.
