@@ -47,13 +47,38 @@ The original brief is `Master_Prompt.txt`, which takes precedence. Do not edit i
 - **Efficiency, inspired by "Advanced Nine"**, a YouTube indie dev with very high game quality who uses a different engine. Reference videos: https://youtu.be/KuWTf7KrF6Y and https://youtu.be/DmZoXTT9Qas. Takeaway to carry: work fast and smart, use systems/tools/pipelines, and keep the quality bar high.
 - Use **only the best and most efficient approaches**, the ones that are better than the alternatives (user's note in `Notes/LinksandStuffs.txt`).
 
+### 2.1 CodeCrafters method: researched 2026-11-28 and ADOPTED
+Researched: catalog, homepage, docs ("How challenges work", "Debug test failures"), Redis overview. Stage bodies are login-gated and were not read.
+
+| CodeCrafters does | How this course adopts it (Godot) |
+|---|---|
+| "Build your own X": rebuild **real** software (Redis, Git, SQLite), "no toy projects" | Every module project is **"Build your own <real game system>"**: dialogue engine, inventory, turn-based battle engine, save system, crop/time system, procgen. Together they build toward the capstone, and **nothing is throwaway** |
+| A challenge is a **fixed sequence of stages**, grouped in sections, building incrementally | Each project is split into **numbered stages** grouped into sections. Each stage adds one capability on top of the last |
+| Each stage has a **difficulty label** (Very easy / Easy / Medium / Hard) and a **time estimate** | Same labels and estimates on every stage, so Rimon can plan weekday versus weekend work |
+| Built to a **real-world spec** (the Redis protocol) | Each stage has a precise **spec**: required behaviour, edge cases, and the reference (Godot docs or genre conventions) |
+| **TDD-like**: tests fail first, `git push` runs them, pass/fail in the terminal | **Automated stage tests** with a Godot unit-test framework (GUT or GdUnit4; pick and verify for Godot 4.7). Rimon runs them headless or they run on **GitHub Actions on `git push`**. Data-driven design keeps systems testable |
+| Starter repo with scaffolding; stage 1 = uncomment and push | A **starter project per module** (folders, test harness, stubs) in Rimon's GitHub |
+| "Hints at the right time"; lightly guided independent study | Stage instructions give **spec + concept links + tiered hints** (nudge → approach → near-solution), **not** copy-paste code |
+| Stage gating | **Mastery gate**: pass the stage tests to move on; pass the module final (≥70%) to unlock the next module |
+| Debug mode; stdout shown in test logs | Teach the Godot debugger, `print` debugging, and the remote scene tree from Module 1 |
+| Forum and community code | Godot Forum/Discord, plus **Claude code review** of every submitted stage |
+
+**Deliberate differences:** CodeCrafters assumes proficient developers. Rimon is a beginner, so every stage group is preceded by **fundamentals first** (short theory → video demo → build), which is how Rimon reads the method. Game *feel* (animation, juice, design) can't be unit-tested, so those stages use a **playtest checklist + rubric + a short GIF/video** submission instead.
+
+### 2.2 Advanced Nine: partially researched
+Videos: "How To Make A Big Game (Alone)" and "I MADE A Big Game (Alone)" (channel @advancenine). **Only the titles were accessible**, not the content or transcripts. Waiting on Rimon's takeaways (see `Emergencies/ACTION_ITEMS.md`). Until then, the inferred theme is: a big game made solo, with scope management, reusable systems, and pipelines.
+
+### 2.3 Engine version
+Current stable is **Godot 4.7.2** (18 Aug 2026), and the docs `stable` branch is 4.7. **4.8 RC 1** came out on 27 Nov 2026. **Decision:** the course targets **Godot 4.7.x (standard, GDScript, not .NET)**. Move to **4.8 once it's stable** and re-check any API differences in the materials.
+
 ---
 
 ## 3. Deliverables and status
 
 | # | Deliverable | Format | Location | Status |
 |---|---|---|---|---|
-| 1 | Interview with Rimon → duration calc | conversation → §6 | CLAUDE.md | **In progress** |
+| 0 | Action tracker | Markdown | `Emergencies/ACTION_ITEMS.md` | **Live**, update every session |
+| 1 | Interview with Rimon → duration calc | conversation → §6 | CLAUDE.md | **Done**, approved |
 | 2 | Syllabus and outline (full program overview, read before starting) | **PDF** | `SyllabusandOutline/` | Not started |
 | 3 | Schedule | **PDF** | `ScheduleandStrategies/` | Not started (after discussion is finalized) |
 | 4 | Schedule webpage (each module's schedule) | **Webpage** | `ScheduleandStrategies/` | Not started (after discussion is finalized) |
@@ -77,7 +102,7 @@ Order of work: **interview → research → design curriculum (agree with Rimon)
 | `Book_listings/` | Books and reading lists |
 | `Other_Materials/` | Resources webpage and misc. supporting material |
 | `Assets/` | Art/audio/fonts used for course pages or projects |
-| `Emergencies/` | Purpose TBD; ask Rimon |
+| `Emergencies/` | **Action tracker** (`ACTION_ITEMS.md`): anything needed, due, or left out to complete, for both Rimon and Claude, with very to-the-point guided suggestions. **Keep it current every session.** |
 
 ---
 
@@ -114,7 +139,8 @@ Interview conducted **2026-11-28**.
 
 Godot install status: not on PATH, to be confirmed (setup happens in Module 1, Week 1).
 
-### 6.1 Duration calculation (DRAFT v1, awaiting Rimon's approval)
+### 6.1 Duration calculation (v1, APPROVED by Rimon 2026-11-28)
+**Course start: Saturday 5 December 2026.** Course weeks run Sat → Fri. At 59 weeks the course ends around **mid/late January 2028**; exact dates go in the schedule.
 
 - **Weekly budget, 12 h:** Sat 3.5 + Sun 3.5 (big builds) + Mon–Thu 4 × 1 (theory, drills, pixel art) + Fri 1 (weekly evaluation).
 - **Module = teaching weeks + 1 exam/project week.**
@@ -135,7 +161,7 @@ Godot install status: not on PATH, to be confirmed (setup happens in Module 1, W
 | Final Total Evaluation week | | | 1 |
 | **TOTAL** | | | **≈ 59 weeks ≈ 13.5 months ≈ 700 h** |
 
-### 6.2 Grading (DRAFT v1)
+### 6.2 Grading (v1, APPROVED 2026-11-28)
 Weekly evaluations **20%** · Module final exams M1–M8 **20%** · Module projects M1–M7 **25%** · M8 Capstone **15%** · Final Total Evaluation **20%**. Mastery gate: ≥70% on each module final plus a passing project to unlock the next module; retakes allowed (rules TBD in the syllabus).
 
 ---
@@ -143,3 +169,7 @@ Weekly evaluations **20%** · Module final exams M1–M8 **20%** · Module proje
 ## 7. Decisions log
 
 - **2026-11-28**: Project kicked off. Git repo initialized and connected to GitHub. CLAUDE.md and memory created. Interview started.
+- **2026-11-28**: First push to GitHub succeeded (`origin/main`).
+- **2026-11-28**: Rimon approved the v1 plan (8 modules, ~59 weeks, grading weights). Start date **Sat 5 Dec 2026**.
+- **2026-11-28**: `Emergencies/` defined as the action tracker for due and missing items, with guided suggestions.
+- **2026-11-28**: CodeCrafters method researched and adopted (§2.1): staged "build your own X" projects with automated tests. Engine target: Godot 4.7.x, moving to 4.8 when stable (§2.3).
