@@ -1,0 +1,26 @@
+# Godot 4
+.godot/
+.import/
+export_presets.cfg
+*.translation
+mono_crash.*.json
+android/build/
+
+# Builds / exports
+builds/
+exports/
+*.exe
+*.pck
+*.apk
+*.aab
+
+# OS / editor junk
+Thumbs.db
+desktop.ini
+.DS_Store
+*.tmp
+~$*
+
+# Secrets / local Claude settings
+.env
+.claude/settings.local.json

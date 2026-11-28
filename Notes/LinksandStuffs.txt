@@ -1,0 +1,82 @@
+Codecrafters: https://app.codecrafters.io/catalog
+
+
+Other reference links:
+
+https://forum.godotengine.org/t/looking-for-godot-book-4-5/131865
+https://docs.godotengine.org/en/stable/
+https://www.classcentral.com/classroom/youtube-the-ultimate-introduction-to-godot-4-272087
+https://www.classcentral.com/classroom/youtube-the-ultimate-introduction-to-godot-4-second-part-272086
+https://gamedevacademy.org/how-to-learn-godot-on-youtube-best-free-video-courses/
+https://www.gdquest.com/get-started/
+https://www.classcentral.com/course/youtube-heart-platformer-godot-4-tutorial-series-272084
+https://www.freecodecamp.org/news/learn-game-development-by-building-your-first-platformer-with-godot/
+https://www.freecodecamp.org/news/godot-4-roguelike-course-build-a-complete-top-down-action-game/
+https://gamedevacademy.org/how-to-learn-godot-on-youtube-best-free-video-courses/
+https://www.letsplayindex.com/video/godot-4-beginner-series-2d-platformer-all-episodes-the-pathfinders-B1AFLLJtFl4
+https://80.lv/articles/master-godot-4-for-free-with-over-50-hours-of-game-development-courses
+https://forum.godotengine.org/t/question-about-godot-best-youtube-instructors/115865
+https://forum.godotengine.org/t/make-a-2d-action-adventure-rpg-in-godot-4/52120
+https://rutube.ru/video/b4a52de17f04c9dc0fa59d50f1f90fbd
+https://www.freecodecamp.org/news/learn-to-create-a-3d-rpg-game-with-godot
+https://www.classcentral.com/classroom/freecodecamp-code-a-3d-rpg-action-game-godot-gamedev-tutorial-202212
+https://forum.godotengine.org/t/tutorial-create-a-simple-rpg-game-with-godot-beginner-friendly-video-tutorial/135349
+https://forum.godotengine.org/t/create-a-2d-rpg-in-godot-4-step-by-step/131288
+https://forum.godotengine.org/t/create-a-full-beatem-up-game-in-godot-in-10h/102237
+https://dev.to/christinec_dev/lets-learn-godot-4-by-making-an-rpg-part-1-project-overview-setup-bgc
+https://jorge-d-robles.github.io/gemini-fantasy/
+https://www.coursera.org/learn/packt-monster-collector-in-godot-4brlp
+https://www.gdquest.com/get-started/
+https://www.classcentral.com/classroom/youtube-the-ultimate-introduction-to-godot-4-272087
+https://gamedevacademy.org/how-to-learn-godot-on-youtube-best-free-video-courses/
+https://docs.godotengine.org/en/4.6/community/tutorials.html
+www.udemy.com/course/master-gdscript-from-scratch-with-godoat-4-games/?couponCode=CP261123G1
+https://forum.godotengine.org/t/what-is-the-best-way-to-learn-gdscript/16949
+https://youtu.be/nAh_Kx5Zh5Q?si=ymlzJA9Q6JmUIRzl
+https://youtube.com/playlist?list=PL4cUxeGkcC9iHCXBpxbdsOByZ55Ez4bgF&si=bjPWzzxriwhWAcnW
+https://youtu.be/TLG2yVpLDT8?si=m755Sd5_r6i7R3EU
+https://youtu.be/s0O3a2AgoBA?si=jVgUUq1Hijtz9hPf
+https://youtu.be/k0vZbIclXjE?si=oU8fH66wbcEZJj6e
+https://youtu.be/pBs6c902P0Q?si=GkbM9ZQ3jLUkjBwx
+https://youtu.be/yRHN_WEulLc?si=8SI3SyGlOcRX4TT1
+note: clear code, totemic and brackeys should be searched to see for more
+GDQuest videos
+https://youtube.com/playlist?list=PL9FzW-m48fn0i9GYBoTY-SI3yOBZjH1kJ&si=ZA5PMOqfIVqyZrjk
+HeartBeast Videos
+https://youtube.com/playlist?list=PLda3VoSoc_TTp8Ng3C57spnNkOw3Hm_35&si=KfhDWH8YTUEmpFhI
+https://youtube.com/playlist?list=PLWTXKdBN8RZdvd3bbCC4mg2kHo3NNnBz7&si=1kbpsPicMUCGiMhQ
+https://youtube.com/playlist?list=PLCcur7_Y2zTdKIQ2oM2Ec8MEfeBnAbEXT&si=GbNVpQBaLW5W8XIE
+Freecodecamp videos
+https://youtu.be/eHHxRJulX74?si=V_Qzhh70NClLF_Kd
+CodingQuests videos
+Also, Any other channels that is important and standard in the community
+https://youtube.com/playlist?list=PLfcCiyd_V9GH8M9xd_QKlyU8jryGcy3Xa&si=r8yfoEk7aMhBvlRw
+https://youtube.com/playlist?list=PL3cGrGHvkwn0zoGLoGorwvGj6dHCjLaGd&si=HYBGOIun0KRVZeXm
+https://youtu.be/ouqgx1qKSdY?si=yCd00WPF2h3vhie-
+https://youtu.be/0gVdAPjjGmo?si=YtW8bzu87o32v3id
+https://youtube.com/playlist?list=PLNNbuBNHHbNGtZjygmnJ2fBvp6JmDNkAm&si=f9pBtkvcZ5frjG_0
+DustyTrails videos
+
+Note: Only use the best and most efficient approaches and approaches that are better than others
+
+
+More YouTube links:
+
+https://youtu.be/nAh_Kx5Zh5Q
+https://youtube.com/playlist?list=PL4cUxeGkcC9iHCXBpxbdsOByZ55Ez4bgF
+https://youtu.be/TLG2yVpLDT8
+https://youtu.be/s0O3a2AgoBA
+https://youtu.be/k0vZbIclXjE
+https://youtu.be/pBs6c902P0Q
+https://youtu.be/yRHN_WEulLc
+https://youtube.com/playlist?list=PL9FzW-m48fn0i9GYBoTY-SI3yOBZjH1kJ
+https://youtube.com/playlist?list=PLda3VoSoc_TTp8Ng3C57spnNkOw3Hm_35
+https://youtube.com/playlist?list=PLWTXKdBN8RZdvd3bbCC4mg2kHo3NNnBz7
+https://youtube.com/playlist?list=PLCcur7_Y2zTdKIQ2oM2Ec8MEfeBnAbEXT
+https://youtu.be/eHHxRJulX74
+https://youtube.com/playlist?list=PLfcCiyd_V9GH8M9xd_QKlyU8jryGcy3Xa
+https://youtube.com/playlist?list=PL3cGrGHvkwn0zoGLoGorwvGj6dHCjLaGd
+https://youtu.be/ouqgx1qKSdY
+https://youtu.be/0gVdAPjjGmo
+https://youtube.com/playlist?list=PLNNbuBNHHbNGtZjygmnJ2fBvp6JmDNkAm
+
