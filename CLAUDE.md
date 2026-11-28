@@ -57,8 +57,8 @@ Researched: catalog, homepage, docs ("How challenges work", "Debug test failures
 | A challenge is a **fixed sequence of stages**, grouped in sections, building incrementally | Each project is split into **numbered stages** grouped into sections. Each stage adds one capability on top of the last |
 | Each stage has a **difficulty label** (Very easy / Easy / Medium / Hard) and a **time estimate** | Same labels and estimates on every stage, so Rimon can plan weekday versus weekend work |
 | Built to a **real-world spec** (the Redis protocol) | Each stage has a precise **spec**: required behaviour, edge cases, and the reference (Godot docs or genre conventions) |
-| **TDD-like**: tests fail first, `git push` runs them, pass/fail in the terminal | **Automated stage tests** with a Godot unit-test framework (GUT or GdUnit4; pick and verify for Godot 4.7). Rimon runs them headless or they run on **GitHub Actions on `git push`**. Data-driven design keeps systems testable |
-| Starter repo with scaffolding; stage 1 = uncomment and push | A **starter project per module** (folders, test harness, stubs) in Rimon's GitHub |
+| **TDD-like**: tests fail first, `git push` runs them, pass/fail in the terminal | **GUT 9.7.1** (chosen: explicit Godot 4.7 support, 0/1 exit codes, pure GDScript). Rimon runs **`check.bat`**, which tests stages 1..current and **auto-unlocks the next stage** (`.course/stage.txt`). **GitHub Actions** (`.github/workflows/stage-tests.yml`) re-runs passed stages on every push as a regression guard, and the current stage is report-only. Data-driven design keeps systems testable |
+| Starter repo with scaffolding; stage 1 = uncomment and push | A **starter project per module** in `Projects/Mnn_*` (GUT, `check.bat`, `stages/*.md`, `tests/`). Tests use helpers in `tests/course_test.gd` so a missing file gives a hint, not a crash. **Every new stage test must be verified against a reference solution (kept in scratch, never committed) AND against the empty starter before release** |
 | "Hints at the right time"; lightly guided independent study | Stage instructions give **spec + concept links + tiered hints** (nudge → approach → near-solution), **not** copy-paste code |
 | Stage gating | **Mastery gate**: pass the stage tests to move on; pass the module final (≥70%) to unlock the next module |
 | Debug mode; stdout shown in test logs | Teach the Godot debugger, `print` debugging, and the remote scene tree from Module 1 |
@@ -81,14 +81,16 @@ Current stable is **Godot 4.7.2** (18 Aug 2026), and the docs `stable` branch is
 | 0 | Action tracker | Markdown | `Emergencies/ACTION_ITEMS.md` | **Live**, update every session |
 | 1 | Interview with Rimon → duration calc | conversation → §6 | CLAUDE.md | **Done**, approved |
 | 1a | Local Godot install, folder structure, session/attendance system | files | `Engine/`, `Projects/`, `Sessions/`, `Attendance/` … | **Done** 2026-11-28 |
-| 2 | Syllabus and outline (full program overview, read before starting) | **PDF** | `SyllabusandOutline/` | Not started |
-| 3 | Schedule | **PDF** | `ScheduleandStrategies/` | Not started (after discussion is finalized) |
-| 4 | Schedule webpage (each module's schedule) | **Webpage** | `ScheduleandStrategies/` | Not started (after discussion is finalized) |
-| 5 | Resources webpage: every resource, sorted by module, plus one combined list | **Webpage** | `Other_Materials/` (tentative) | Not started |
-| 6 | Per-module materials: topics, labs, weekly evals, finals, projects | TBD | `SyllabusandOutline/`, `EvaluationsandCertificates/` | Not started |
-| 7 | Grading scheme and certificate | PDF/page | `EvaluationsandCertificates/` | Not started |
+| 2 | Syllabus and outline (102 pages) | **PDF** | `SyllabusandOutline/Syllabus.pdf` | **Done** v1.0 (2026-11-28) |
+| 3 | Schedule (overview + a 7-day grid per week, 30 pages) | **PDF** | `ScheduleandStrategies/Schedule.pdf` | **Done** v1.0 |
+| 4 | Schedule webpage (interactive) | **Webpage** | `ScheduleandStrategies/schedule.html` | **Done** v1.0 |
+| 5 | Resources webpage (by module in order of use + combined + reviewed-not-used) | **Webpage** | `Other_Materials/resources.html` | **Done** v1.0 |
+| 5a | Week guides W01–W59; book list; course hub | Markdown/HTML | `SyllabusandOutline/Weeks/`, `Book_listings/Books.md`, `index.html` | **Done** v1.0 |
+| 6 | Module projects: staged specs + tests | code | `Projects/Mnn_*` | M01 **stages 1–4 released** (W1–W2). **Next: M01 stages 5–7 before Sat 2026-12-19 (W3)**, 8–10 before W4, 11–15 before W5. Later modules: release each starter project before the module starts |
+| 7 | Grading scheme | syllabus | syllabus + `EvaluationsandCertificates/` | **Done** (weights, rubrics, gate, retakes, grade bands). Certificate document is made at the end |
+| 8 | Hosting the webpages | GitHub Pages | `https://mahmud1-hub.github.io/GODOT_Crash_Course/` | **Waiting on Rimon** to enable Pages (Settings → Pages → `main` / root) |
 
-Order of work: **interview → research → design curriculum (agree with Rimon) → syllabus PDF → schedule PDF + schedule page → resources page → module content.**
+All course documents are **generated** by `tools/course_builder/` (data: `course_data*.py`, `resources_data.py`). To change the course, edit the data and run `python -I tools/course_builder/build.py --pdf`, then commit. **Never hand-edit generated files.**
 
 ---
 
@@ -100,17 +102,21 @@ Order of work: **interview → research → design curriculum (agree with Rimon)
 | `Engine/` | **Godot 4.7.2 portable** (`_sc_` self-contained mode, settings in `Engine/editor_data/`). Binaries are git-ignored (>100 MB); only README is tracked. Headless CLI: `Engine/Godot_v4.7.2-stable_win64_console.exe` |
 | `Projects/` | Godot projects: `00_Sandbox` (ungraded playground) plus `M01_…` to `M08_…` (one staged project per module, all in this repo so tests can run on push) |
 | `Sessions/YYYY/MM/YYYY-MM-DD.md` | Rimon's daily raw logs (one file per day; `_TEMPLATE.md`). Claude formats them after each session, keeping the raw text verbatim in a `<details>` block, with the marker `<!-- formatted-by-claude -->` |
-| `Attendance/` | Bootcamp attendance: `README.md` (policy), `Attendance_Register.md` (daily marks; Module 1 weeks prefilled) |
+| `Attendance/` | Bootcamp attendance: `README.md` (policy), `Attendance_Register.md` (all 59 weeks / 413 days prefilled; buffer and gap weeks pre-marked H) |
 | `Notes/` | Rimon's own notes. `LinksandStuffs.txt` = curated links and channels to research (Clear Code, Brackeys, GDQuest, HeartBeast, DustyTrails, CodingQuest, freeCodeCamp, and others) |
-| `SyllabusandOutline/` | Syllabus/outline PDF and its source |
-| `ScheduleandStrategies/` | Schedule PDF, schedule webpage, study strategies |
+| `SyllabusandOutline/` | `Syllabus.pdf` (+ `.html` source) and `Weeks/W01–W59.md` week guides |
+| `ScheduleandStrategies/` | `schedule.html` (interactive), `Schedule.pdf` (+ `Schedule_print.html`) |
 | `EvaluationsandCertificates/` | `Gradebook.md`, `Weekly/`, `Module_Exams/`, `Project_Reviews/`, `Final_Total_Evaluation/`, `Certificates/` |
-| `Book_listings/` | Books and reading lists |
-| `Other_Materials/` | Resources webpage and supporting research (`AdvancedNine_Takeaways.md`; `Transcripts/` is local only) |
+| `Book_listings/` | `Books.md` (generated: every book, when/how long/how) |
+| `Other_Materials/` | `resources.html` (resources webpage), `AdvancedNine_Takeaways.md`; `Transcripts/` is local only |
+| `tools/course_builder/` | **Source of truth for course content** (data + generator). See its README |
+| `tools/ci/`, `.github/workflows/` | CI: install Godot 4.7.2 on Linux, run stage tests on push |
+| `index.html`, `.nojekyll` | Course hub for GitHub Pages |
 | `Assets/` | `Art/` (Rimon's pixel art sources), `Audio/`, `Fonts/`, `Third_Party/` (asset packs, **always with license**) |
 | `Devlog/` | Public-facing progress posts (devlog habit from M1, for M8 shipping) |
 | `Exports/` | Game builds (git-ignored) |
 | `.claude/skills/end-session/` | The `/end-session` routine (see §5) |
+| `.claude/skills/weekly-evaluation/` | How Claude runs Friday evaluations and module exams (see §5) |
 | `Emergencies/` | **Action tracker** (`ACTION_ITEMS.md`): anything needed, due, or left out to complete, for both Rimon and Claude, with very to-the-point guided suggestions. **Keep it current every session.** |
 
 ---
@@ -127,6 +133,9 @@ Order of work: **interview → research → design curriculum (agree with Rimon)
 6. **After every study session** (Rimon says "session done" or runs `/end-session`), follow `.claude/skills/end-session/SKILL.md`: review all folders → **format Rimon's raw log** (keep the raw text verbatim) → review and test the work → **mark attendance** → update ACTION_ITEMS/Gradebook/CLAUDE.md/memory → **commit and push**.
 7. **Attendance** is taken daily, bootcamp style (policy in `Attendance/README.md`): P/L/A/E/H marks; ≥80% overall is required for the certificate. It's a certificate requirement, not a grade weight.
 8. **Copyright:** the repo is **public**. Never commit third-party transcripts, paid course material, or book PDFs. Write summaries and links instead.
+9. **Evaluations:** when Rimon says "start weekly evaluation" (Fridays) or starts an exam, follow `.claude/skills/weekly-evaluation/SKILL.md`. Never reveal questions in advance. Record results in `EvaluationsandCertificates/` and the Gradebook.
+10. **Claude is a mentor, not a ghostwriter:** explain, review and give hints, but don't write Rimon's graded project code. Practical exams are done without AI help.
+11. **Release stage materials just in time**, before the week that needs them (see §3 row 6), and keep `Emergencies/ACTION_ITEMS.md` listing what's due next.
 
 ---
 
@@ -188,3 +197,6 @@ Weekly evaluations **20%** · Module final exams M1–M8 **20%** · Module proje
 - **2026-11-28**: Advanced Nine transcripts fetched with yt-dlp and analysed (§2.2, `Other_Materials/AdvancedNine_Takeaways.md`).
 - **2026-11-28**: Godot 4.7.2 installed locally in `Engine/` (portable). Created `Projects/` (Sandbox + M01–M08), `Sessions/`, `Attendance/`, evaluation subfolders, `Assets/` subfolders, `Devlog/`, `Exports/`, and the `/end-session` skill. All course projects live in this one repo, so no separate project repo is needed.
 - **2026-11-28**: Rimon's rules: (a) every resource lists when, how long, strategy, and order; (b) after each session Claude reviews folders, formats raw logs, commits, and pushes; (c) daily bootcamp-style attendance.
+- **2026-11-28**: Testing framework: **GUT 9.7.1** (over GdUnit4: explicit 4.7 support, simpler). M01 "Harvest Rush" starter released with stages 1–4 (22 tests, verified on the passing, failing and parse-error paths). CI green on GitHub Actions.
+- **2026-11-28**: Research: all links in Rimon's notes reviewed (18 rejected with reasons); 172 resources catalogued; YouTube titles, lengths and dates from yt-dlp; Godot 3-era videos labelled "concept only"; chapter timestamps used to assign exact segments to days.
+- **2026-11-28**: **Course v1.0 generated**: 59 weeks (5 Dec 2026 → 21 Jan 2028), 632 dated activities, 136 resources scheduled, Syllabus.pdf (102 pp), Schedule.pdf (30 pp), schedule and resources webpages, 59 week guides, book list, full attendance register. Grading details fixed: best 42 of 45 weekly evals count; final retake capped at 80%, project resubmission at 85%; Distinction = ≥ 90 plus ≥ 90% attendance.

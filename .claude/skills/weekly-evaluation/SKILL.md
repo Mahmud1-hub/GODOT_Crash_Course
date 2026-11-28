@@ -1,0 +1,31 @@
+---
+name: weekly-evaluation
+description: Run Rimon's Friday weekly evaluation (or a module exam) for the Godot course. Generate it from that week's plan, administer it in session, grade it with the rubric, and record the scores. Use when Rimon says "start weekly evaluation", "Friday eval", "start the exam", or similar.
+---
+
+# Weekly evaluation (Friday, 60 min)
+
+The format and weights are defined in the syllabus (§ Evaluation). **Never reveal questions before Rimon starts.**
+
+## 1. Prepare
+- Work out the course week (Week 1 = Sat 2026-12-05) and read `SyllabusandOutline/Weeks/Wnn.md`: concepts, big idea, stages.
+- Check `Projects/<module>/.course/stage.txt` and the session logs for this week.
+
+## 2. Administer (one part at a time, wait for answers)
+- **Part A, concept quiz (40 pts):** 10–15 questions on *this week's* concepts, plus 1–2 spaced-repetition questions from earlier weeks. Mix multiple choice, short answer, "predict the output" (a short GDScript snippet) and "find the bug". Accurate for Godot 4.7; verify any API detail you're unsure of in the docs.
+- **Part B, practical micro-task (40 pts):** a 25–30 min task in `00_Sandbox` or a scratch folder, e.g. "write `func ...` that passes these tests". Provide a small GUT test file, then run it headless with `Engine/Godot_v4.7.2-stable_win64_console.exe`. Score = % of tests passing, adjusted for code quality (typing, naming).
+- **Part C, process (20 pts):** stages completed on schedule (8), session-log quality (6), attendance this week (6).
+
+## 3. Grade and give feedback
+- Score each part and total out of 100. Give feedback that is short, specific and kind: what was strong, the one thing to fix, and the concept to review.
+
+## 4. Record
+- Write `EvaluationsandCertificates/Weekly/Wnn_YYYY-MM-DD.md`: the questions, Rimon's answers, model answers, scores per part, feedback.
+- Update `EvaluationsandCertificates/Gradebook.md` (weekly table + running grade; the lowest 3 weekly scores are dropped at the end).
+- Mark Friday attendance. Update `Emergencies/ACTION_ITEMS.md` if a weak area needs a drill.
+- Commit and push: `Eval Wnn: <score>/100`.
+
+## Module exams (exam week)
+- Practical (Sunday, 3 h): a feature spec + tests, built in a fresh project folder `EvaluationsandCertificates/Module_Exams/Mnn_practical/`.
+- Written (Mon + Tue, 1 h each): concepts, code reading, find-the-bug, one design/architecture question.
+- Final = practical 60% + written 40%. Mastery gate: ≥ 70% plus a passing project (rubric in the syllabus). Record in `Module_Exams/` and the Gradebook.

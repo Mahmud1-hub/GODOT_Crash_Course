@@ -4,7 +4,7 @@
 > 🔴 = blocks the course start · 🟡 = due soon · 🟢 = later / nice to have
 > _Last updated: 2026-11-28_
 
-**Course starts: Saturday 5 December 2026** (7 days away)
+**Course starts: Saturday 5 December 2026** (7 days away) · Week 1 guide: `SyllabusandOutline/Weeks/W01.md`
 
 ---
 
@@ -12,28 +12,31 @@
 
 | | Item | Due | Guided suggestion |
 |---|---|---|---|
-| 🟡 | **Open Godot once and look around** | before Sat 5 Dec | Double-click `Engine/Godot_v4.7.2-stable_win64.exe` → **Scan** → choose `E:\GODOT_Crash_Course\Projects` → open **00 Sandbox**. Just click around; nothing can break. Pin the exe to your taskbar. |
-| 🟡 | **Try one practice session log** | before Sat 5 Dec | Copy `Sessions/_TEMPLATE.md` → `Sessions/2026/11/2026-11-29.md`, write 3 lines about the Godot look-around, then tell Claude "session done". It's a dry run of the routine (not counted for attendance). |
-| 🟢 | Pick a pixel-art tool | Module 1, Week 2 | **Aseprite** (about $20 on Steam, the industry standard, and its animation export goes straight into Godot) **or Pixelorama** (free, built in Godot, good enough). Choose Aseprite if the budget allows. |
-| 🟢 | Tell Claude in advance about known busy days or holidays in Dec–Jan | anytime | They'll be marked **E/H** instead of Absent (see `Attendance/README.md`). |
-| 🟢 | Android: enable Developer Options and USB debugging | Module 7 | Not needed yet. |
+| 🔴 | **Read the syllabus** | before Sat 5 Dec | `SyllabusandOutline/Syllabus.pdf`. Read at least *The programme at a glance*, *How this course teaches*, *Evaluation* and *Module 1* (about 25 pages). Skim the rest. Questions or changes → tell Claude **before** Week 1. |
+| 🟡 | **Turn on GitHub Pages** (one-time, 1 minute) | before Sat 5 Dec | GitHub → your repo → **Settings → Pages** → Source: *Deploy from a branch* → Branch: `main`, folder `/ (root)` → **Save**. After about 1 minute your hub is live at https://mahmud1-hub.github.io/GODOT_Crash_Course/. Until then, open `index.html` locally by double-clicking it. |
+| 🟡 | **Get a pixel-art editor** | Thu 10 Dec (W1) | **Aseprite** (about $20, recommended) or **Pixelorama** (free). Week 1 Thursday uses it. |
+| 🟡 | **Decide on the 3 recommended books** | W2 (Pixel Logic), W4 (Theory of Fun), W20 (Art of Game Design) | Buying them is recommended. If not, the free substitutes are listed in `Book_listings/Books.md`. |
+| 🟡 | **Open Godot once + run `check.bat`** | before Sat 5 Dec | `Engine/Godot_v4.7.2-stable_win64.exe` → Scan `Projects` → open **M01 Harvest Rush**. Then double-click `Projects/M01_Foundations/check.bat`: you should see Stage 1 "NOT YET" with hints. That's correct, and Stage 1 is your first task on Sunday. |
+| 🟢 | Try one practice session log | before Sat 5 Dec | `Sessions/_TEMPLATE.md` → `Sessions/2026/11/2026-11-29.md`, 3 lines, then say "session done". It's a dry run and not counted. |
+| 🟢 | Tell Claude about known busy days or holidays in Dec–Jan | anytime | They'll be marked **E/H** instead of Absent. |
+| 🟢 | Android: Developer Options + USB debugging | Module 7 (W47) | Not needed yet. |
 
 ## For Claude
 
 | | Item | Due | Notes |
 |---|---|---|---|
-| 🔴 | Syllabus and outline **PDF** | Fri 4 Dec | All 8 modules, topics, staged projects, grading, attendance, rules. **Every resource with when, how long, strategy, and order** |
-| 🔴 | Schedule **PDF** and schedule **webpage** | Fri 4 Dec | 59 weeks, Sat→Fri weeks, Friday evaluations |
-| 🔴 | Resources **webpage** (by module plus one combined list) | Fri 4 Dec | Vet every link in `Notes/LinksandStuffs.txt`. Every resource: when, time, strategy, order |
-| 🔴 | Module 1 Week 1 materials, plus `M01_Foundations` starter project and test harness | Fri 4 Dec | Choose GUT or GdUnit4 for Godot 4.7 and install it in the project |
-| 🟡 | Decide where the webpages are hosted | with the webpages | Recommendation: **GitHub Pages** from this repo (free and permanent) |
-| 🟢 | Append the Module 2–8 weeks to the attendance register | when the schedule is final | |
-| 🟢 | Upgrade to Godot 4.8 when stable | when released | Test the projects first |
+| 🟡 | **M01 Stages 5–7** (specs + tests, verified on reference and empty) | before Sat 19 Dec (W3) | Player movement, clamp, spawner |
+| 🟡 | Run Weekly evaluation 1 | Fri 11 Dec | When Rimon says "start weekly evaluation" (`weekly-evaluation` skill) |
+| 🟢 | M01 Stages 8–10 / 11–15 | before W4 (26 Dec) / W5 (2 Jan) | |
+| 🟢 | M02 starter project | before W7 (16 Jan 2027) | |
+| 🟢 | Upgrade to Godot 4.8 when stable | on release | 4.8 RC1 came out 27 Nov 2026. Test the projects first, then update the course data and rebuild |
+| 🟢 | Re-check links each module | at each module start | Rebuild the docs if anything moved |
 
 ## Done ✅
+- 2026-11-28: **Course v1.0 built**: Syllabus PDF (102 pp), Schedule PDF (30 pp), schedule and resources webpages, 59 week guides, book list, hub page, full 59-week attendance register
+- 2026-11-28: **M01 Harvest Rush starter** with GUT 9.7.1, `check.bat`, stages 1–4 (22 verified tests); GitHub Actions CI green
+- 2026-11-28: All links in your notes reviewed (18 rejected, with reasons on the resources page); 172 resources catalogued
 - 2026-11-28: Advanced Nine transcripts fetched and analysed → `Other_Materials/AdvancedNine_Takeaways.md`
-- 2026-11-28: **Godot 4.7.2 installed** in `Engine/` (portable, checksum verified)
-- 2026-11-28: Folders created: Projects, Sessions, Attendance, Evaluations, Assets, Devlog, Exports; `/end-session` routine
-- 2026-11-28: Git and GitHub backup set up and pushed
-- 2026-11-28: Interview done; plan and start date approved
-- 2026-11-28: CodeCrafters method researched and adopted (CLAUDE.md §2.1)
+- 2026-11-28: Godot 4.7.2 installed in `Engine/` (portable, checksum verified)
+- 2026-11-28: Folders, session-log and attendance systems; `/end-session` and weekly-evaluation routines
+- 2026-11-28: Git and GitHub backup set up; interview done; plan approved; CodeCrafters method adopted

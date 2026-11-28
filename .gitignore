@@ -35,3 +35,7 @@ Exports/*
 # Third-party transcripts (copyrighted; kept local only, repo is public)
 Other_Materials/Transcripts/*
 !Other_Materials/Transcripts/README.md
+
+# Python
+__pycache__/
+*.pyc
