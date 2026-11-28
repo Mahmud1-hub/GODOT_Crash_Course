@@ -3,7 +3,7 @@
 **One file per day**, at `Sessions/YYYY/MM/YYYY-MM-DD.md` (e.g. `Sessions/2026/12/2026-12-05.md`). The day a session **starts** is its date, even if you work past midnight.
 
 ## Your part (about 2 minutes)
-1. Copy `_TEMPLATE.md` to today's file. You can also just create the file and write freely.
+1. **Double-click `Sessions/new_log.bat`**: it creates today's file (date and start time filled in) and opens it in Notepad. Run it again for a second session the same day. Or copy `_TEMPLATE.md` by hand.
 2. Write **raw notes** in any style: bullet points, broken English, half sentences, all fine. Try to include:
    - **start and end time** (needed for attendance)
    - what you did, watched, or read

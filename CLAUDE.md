@@ -16,7 +16,7 @@
 | Projects (Godot, GUT tests, `check.bat`) | `Projects/00_Sandbox`, `Projects/Mnn_*` (stage number in `.course/stage.txt`) |
 | Logs / attendance / grades / due items | `Sessions/YYYY/MM/`, `Attendance/`, `EvaluationsandCertificates/Gradebook.md`, `Emergencies/ACTION_ITEMS.md` |
 | Engine (portable, local only) | `Engine/Godot_v4.7.2-stable_win64(_console).exe` |
-| Routines | `.claude/skills/end-session/` ("session done"), `.claude/skills/weekly-evaluation/` ("start weekly evaluation") |
+| Skills (on demand) and scripts | registry: `AgentHub/SKILLS.md` (agent-handoff, end-session, week-rollover, weekly-evaluation, grade-project, stage-release, course-rebuild, link-audit, godot-upgrade; scripts in `tools/`) |
 
 ## Standing rules (from Rimon)
 1. **Back up everything:** commit and push to `origin main` (https://github.com/Mahmud1-hub/GODOT_Crash_Course) after every meaningful change. Only the orchestrator commits. Repo-local identity: `Rimon <76242573+Mahmud1-hub@users.noreply.github.com>`.
@@ -26,3 +26,4 @@
 5. **Mentor, never ghostwrite** Rimon's graded code. Exams are done without AI help. Answer keys stay sealed until grading.
 6. **Public repo:** no transcripts, paid material or book PDFs.
 7. **Token economy:** read only what the task needs, prefer Grep over full reads of big files, delegate only substantive work, keep briefs and reports short.
+8. **Systemize repeated work:** a task done manually a second time becomes a skill (short quoted description, loaded on demand) or a script. Register it in `AgentHub/SKILLS.md`.

@@ -9,4 +9,5 @@
 - Waiting on Rimon: read the syllabus; enable GitHub Pages; get a pixel-art editor; run check.bat once
 - Next for agents: materials-creator → M01 stages 5–7 before 2026-12-19 · tutor-evaluator → Weekly eval 1 on Fri 2026-12-11
 - Open risks: none
-- Last agent activity: 2026-11-29 agent system built (see AgentHub/agent_log.md)
+- System: 5 agents + 9 on-demand skills + scripts (registry AgentHub/SKILLS.md)
+- Last agent activity: 2026-11-29 skills + scripts added; guardian link-audit test (see agent_log)

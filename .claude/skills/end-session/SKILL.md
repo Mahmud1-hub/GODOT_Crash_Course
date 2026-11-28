@@ -1,6 +1,6 @@
 ---
 name: end-session
-description: Rimon's after-study-session routine. Review the work in all course folders, format Rimon's raw session log, mark attendance, update trackers, then commit and push to GitHub. Use when Rimon says "session done", "I'm done for today", "look at my work and commit", or runs /end-session.
+description: "Rimon's after-study-session routine: review work (tutor), format the raw log, mark attendance (script), update state, commit and push. Use on \"session done\" or /end-session."
 ---
 
 # End-of-session routine
@@ -39,7 +39,7 @@ Run every step in order. Don't skip a step silently; if one can't be done, say s
 ## 4. Mark attendance
 - Update today's row in `Attendance/Attendance_Register.md` with actual hours, mark (P/L/A/E/H per `Attendance/README.md`), log link, and notes.
 - Mark any **past** days with no log as **A**, unless Rimon reported them excused.
-- Recompute the Summary table (overall plus per module), current streak, and longest streak. Fill in the week summary line once the week ends.
+- Then run `python -I tools/session/attendance.py`. It recomputes the summary (overall plus per module), streaks and week lines. **Don't compute these by hand.**
 
 ## 5. Update trackers
 - `Emergencies/ACTION_ITEMS.md`: tick done items, add new due items or warnings (for example, attendance below 85%), and update "Last updated".

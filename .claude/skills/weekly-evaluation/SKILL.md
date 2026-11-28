@@ -1,6 +1,6 @@
 ---
 name: weekly-evaluation
-description: Run Rimon's Friday weekly evaluation (or a module exam) for the Godot course. Generate it from that week's plan, administer it in session, grade it with the rubric, and record the scores. Use when Rimon says "start weekly evaluation", "Friday eval", "start the exam", or similar.
+description: "Friday weekly evaluation or module exam: prepare (questions, sealed key), grade with the rubric, record. tutor-evaluator prepares and grades; the orchestrator administers."
 ---
 
 # Weekly evaluation (Friday, 60 min)

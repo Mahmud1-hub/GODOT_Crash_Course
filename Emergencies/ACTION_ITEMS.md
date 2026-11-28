@@ -2,9 +2,9 @@
 
 > This is a live tracker that Claude updates every session. Newest changes are at the top of each list.
 > 🔴 = blocks the course start · 🟡 = due soon · 🟢 = later / nice to have
-> _Last updated: 2026-11-28_
+> _Last updated: 2026-11-29_
 
-**Course starts: Saturday 5 December 2026** (7 days away) · Week 1 guide: `SyllabusandOutline/Weeks/W01.md`
+**Course starts: Saturday 5 December 2026** (the boot snapshot shows the live countdown) · Week 1 guide: `SyllabusandOutline/Weeks/W01.md`
 
 ---
 
@@ -17,7 +17,7 @@
 | 🟡 | **Get a pixel-art editor** | Thu 10 Dec (W1) | **Aseprite** (about $20, recommended) or **Pixelorama** (free). Week 1 Thursday uses it. |
 | 🟡 | **Decide on the 3 recommended books** | W2 (Pixel Logic), W4 (Theory of Fun), W20 (Art of Game Design) | Buying them is recommended. If not, the free substitutes are listed in `Book_listings/Books.md`. |
 | 🟡 | **Open Godot once + run `check.bat`** | before Sat 5 Dec | `Engine/Godot_v4.7.2-stable_win64.exe` → Scan `Projects` → open **M01 Harvest Rush**. Then double-click `Projects/M01_Foundations/check.bat`: you should see Stage 1 "NOT YET" with hints. That's correct, and Stage 1 is your first task on Sunday. |
-| 🟢 | Try one practice session log | before Sat 5 Dec | `Sessions/_TEMPLATE.md` → `Sessions/2026/11/2026-11-29.md`, 3 lines, then say "session done". It's a dry run and not counted. |
+| 🟢 | Try one practice session log | before Sat 5 Dec | Double-click **`Sessions/new_log.bat`** (it creates today's log with date and start time and opens Notepad), write 3 lines, then say "session done". It's a dry run and not counted. |
 | 🟢 | Tell Claude about known busy days or holidays in Dec–Jan | anytime | They'll be marked **E/H** instead of Absent. |
 | 🟢 | Android: Developer Options + USB debugging | Module 7 (W47) | Not needed yet. |
 
@@ -33,6 +33,8 @@
 | 🟢 | Re-check links each module | at each module start | Rebuild the docs if anything moved |
 
 ## Done ✅
+- 2026-11-29: Repeated tasks systemized: 9 on-demand skills + scripts (attendance, link audit, new log); registry `AgentHub/SKILLS.md`
+- 2026-11-29: 5-agent system (orchestrator + 4 sub-agents), AgentHub, session boot hook, lean CLAUDE.md
 - 2026-11-28: **Course v1.0 built**: Syllabus PDF (102 pp), Schedule PDF (30 pp), schedule and resources webpages, 59 week guides, book list, hub page, full 59-week attendance register
 - 2026-11-28: **M01 Harvest Rush starter** with GUT 9.7.1, `check.bat`, stages 1–4 (22 verified tests); GitHub Actions CI green
 - 2026-11-28: All links in your notes reviewed (18 rejected, with reasons on the resources page); 172 resources catalogued
