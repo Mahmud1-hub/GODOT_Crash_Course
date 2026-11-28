@@ -1,0 +1,17 @@
+{
+  "effortLevel": "medium",
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python -I tools/session/session_start.py",
+            "timeout": 30,
+            "statusMessage": "Loading course state..."
+          }
+        ]
+      }
+    ]
+  }
+}

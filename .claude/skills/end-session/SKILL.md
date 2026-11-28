@@ -31,9 +31,10 @@ Run every step in order. Don't skip a step silently; if one can't be done, say s
   </details>
   ```
 
-## 3. Review the work
-- Read the changed scripts/scenes in `Projects/`. If a project has automated tests, run them headless with `Engine/Godot_v4.7.2-stable_win64_console.exe` and report pass/fail.
-- Note bad habits early, kindly: copy-pasted code, giant scripts, no static typing, magic numbers.
+## 3. Review the work (delegate to tutor-evaluator)
+- If `Projects/` changed: delegate to **tutor-evaluator** with a HANDOFF brief (week, module, stage, list of changed files, the session log path). Ask for: stage-checker result, feedback (strength / one fix / one habit), and weak-spot notes. Start it in the background while you do steps 2 and 4.
+- If only notes or art changed, skip the tutor: a short note from you is enough (token economy).
+- Put the tutor's "For Rimon" feedback into the formatted log under **Claude's feedback**.
 
 ## 4. Mark attendance
 - Update today's row in `Attendance/Attendance_Register.md` with actual hours, mark (P/L/A/E/H per `Attendance/README.md`), log link, and notes.
@@ -43,7 +44,9 @@ Run every step in order. Don't skip a step silently; if one can't be done, say s
 ## 5. Update trackers
 - `Emergencies/ACTION_ITEMS.md`: tick done items, add new due items or warnings (for example, attendance below 85%), and update "Last updated".
 - `EvaluationsandCertificates/Gradebook.md`: only if an evaluation, exam, or project was submitted or graded.
-- `CLAUDE.md` decisions log and memory: only if a new decision or preference came up.
+- `AgentHub/COURSE_STATE.md`: **always** (stage, attendance %, streak, grades, weak spots, next tasks). Keep it ≤ 30 lines.
+- `AgentHub/agent_log.md` (one line per delegation) and `AgentHub/inbox/<agent>.md` (relay "Notes for other agents").
+- `AgentHub/PROJECT_REFERENCE.md` decisions log and memory: only if a new decision or preference came up.
 
 ## 6. Commit and push
 - `git add -A` (check that nothing unwanted is staged), then commit with:

@@ -1,0 +1,12 @@
+<!-- Live state. Owner: orchestrator. Keep it under 30 lines: it's injected into every session. Update after every task. -->
+# Course state (updated 2026-11-29)
+- Phase: PRE-COURSE · Week 1 starts Sat 2026-12-05 · course v1.0 built (syllabus, schedule, resources, guides)
+- Engine: Godot 4.7.2 portable (Engine/) · 4.8 RC1 out 2026-11-27, upgrade when stable
+- Current project: M01 Harvest Rush · Rimon's stage: 1 (not started) · released stages: 1–4
+- Attendance: n/a (no course days yet) · Streak: 0
+- Grades: none yet · Mastery gates: none yet
+- Rimon's skill profile: coding basics OK; maths OK, vectors/trig fuzzy; zero Godot; pixel-art beginner (see tutor memory)
+- Waiting on Rimon: read the syllabus; enable GitHub Pages; get a pixel-art editor; run check.bat once
+- Next for agents: materials-creator → M01 stages 5–7 before 2026-12-19 · tutor-evaluator → Weekly eval 1 on Fri 2026-12-11
+- Open risks: none
+- Last agent activity: 2026-11-29 agent system built (see AgentHub/agent_log.md)

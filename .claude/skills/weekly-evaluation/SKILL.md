@@ -7,6 +7,8 @@ description: Run Rimon's Friday weekly evaluation (or a module exam) for the God
 
 The format and weights are defined in the syllabus (§ Evaluation). **Never reveal questions before Rimon starts.**
 
+**Who does what (agent system):** the **tutor-evaluator** prepares and grades; the **orchestrator** administers. Flow: orchestrator briefs tutor → tutor returns **questions only** and keeps the answer key in its own context (not on disk) → orchestrator shows Rimon each part and collects answers → orchestrator SendMessages the answers to the same tutor agent → tutor grades and writes the records (step 4) → orchestrator verifies, marks attendance, commits. If the session dies mid-exam, regenerate new questions.
+
 ## 1. Prepare
 - Work out the course week (Week 1 = Sat 2026-12-05) and read `SyllabusandOutline/Weeks/Wnn.md`: concepts, big idea, stages.
 - Check `Projects/<module>/.course/stage.txt` and the session logs for this week.
@@ -22,7 +24,7 @@ The format and weights are defined in the syllabus (§ Evaluation). **Never reve
 ## 4. Record
 - Write `EvaluationsandCertificates/Weekly/Wnn_YYYY-MM-DD.md`: the questions, Rimon's answers, model answers, scores per part, feedback.
 - Update `EvaluationsandCertificates/Gradebook.md` (weekly table + running grade; the lowest 3 weekly scores are dropped at the end).
-- Mark Friday attendance. Update `Emergencies/ACTION_ITEMS.md` if a weak area needs a drill.
+- Tutor: update your memory (scores, weak spots) and put drill suggestions in "Notes for other agents". Orchestrator: mark Friday attendance, update `COURSE_STATE.md`, and update `Emergencies/ACTION_ITEMS.md` if a weak area needs a drill.
 - Commit and push: `Eval Wnn: <score>/100`.
 
 ## Module exams (exam week)
