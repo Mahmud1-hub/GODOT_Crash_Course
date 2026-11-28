@@ -95,7 +95,24 @@ Order of work: **interview → research → design curriculum (agree with Rimon)
 
 ## 6. Interview results (drives the duration calculation)
 
-_Pending: filled in after the interview._
+Interview conducted **2026-11-28**.
+
+| Topic | Rimon's answer | Design implication |
+|---|---|---|
+| Hours per week | **10–14 h** (plan with **12 h**) | Medium pace; long course, since quality matters more than speed |
+| Week shape | **Short weekdays, long weekends** | Weekdays (~1 h): theory, reading, small drills. Weekends (~3.5 h/day): big hands-on builds |
+| Deadline | **None, quality first** | Don't compress; include buffer weeks |
+| Programming | **Some basics** (variables, if/else, loops, functions) | GDScript starts quickly but rebuilds fundamentals properly (types, OOP, data structures) |
+| Math | **Okay with basics** (fuzzy on vectors/trig) | Teach game math visually: vectors, trig, lerp, easing, RNG |
+| Art/audio | **Learn pixel art too** | Pixel-art and animation track runs through the modules (Pixelorama/Aseprite) |
+| Devices | **Windows PC + Android** | PC primary, Android for mobile export/testing. **No iOS.** |
+| Learning style | **Mix**: short theory, video demo, build it yourself | Every topic: read → watch → build → check |
+| Capstone genre | **Cozy/life-sim RPG + turn-based/JRPG** | Capstone direction: a cozy life-sim with turn-based battles. Action-RPG skills still covered as core 2D gameplay |
+| Grading strictness | **Mastery gate**: ≥70% on module final plus a passing project to unlock the next module; retakes allowed | Build retake rules into the scheme |
+| Shipping scope | **Full**: export, Steam/itch.io, store page, marketing, devlogs, portfolio | Shipping is a real part of Module 8 (and earlier devlog habits) |
+| Weekly evaluation day | **Friday** | Course week runs **Saturday → Friday**: long build sessions open the week, evaluation closes it |
+
+Godot install status: not on PATH, to be confirmed (setup happens in Module 1, Week 1).
 
 ---
 
