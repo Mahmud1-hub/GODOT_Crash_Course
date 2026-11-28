@@ -352,8 +352,8 @@ def grading_html():
 <p>Your final grade is an <strong>accumulation</strong> of every evaluation, in five components (approved 2026-11-28):</p>
 <div class="tablewrap"><table>
 <thead><tr><th>Component</th><th>What</th><th>Count</th><th>Weight</th><th>Each counts</th></tr></thead><tbody>
-<tr><td><strong>Weekly evaluations</strong></td><td>Every teaching-week Friday (60 min)</td><td>45 (best 42 count)</td><td><strong>20%</strong></td><td>≈ 0.48%</td></tr>
-<tr><td><strong>Module final exams</strong></td><td>Practical (3 h) + written (2 × 1 h), split 60/40, 65/35 or 70/30 by module (see below)</td><td>8</td><td><strong>20%</strong></td><td>2.5%</td></tr>
+<tr><td><strong>Weekly evaluations</strong></td><td>Every teaching-week Friday (60 min); quiz/task mix follows the week's topic</td><td>45 (best 42 count)</td><td><strong>20%</strong></td><td>≈ 0.48%</td></tr>
+<tr><td><strong>Module final exams</strong></td><td>Practical + written; weights and exam time follow the module's tier: 60/40, 65/35 or 70/30 (see below)</td><td>8</td><td><strong>20%</strong></td><td>2.5%</td></tr>
 <tr><td><strong>Module projects</strong></td><td>M1–M7 staged projects</td><td>7</td><td><strong>25%</strong></td><td>≈ 3.57%</td></tr>
 <tr><td><strong>Capstone</strong></td><td>M8 vertical slice, shipped</td><td>1</td><td><strong>15%</strong></td><td>15%</td></tr>
 <tr><td><strong>Final Total Evaluation</strong></td><td>Week 59: practical 50% + written 35% + oral 15%</td><td>1</td><td><strong>20%</strong></td><td>20%</td></tr>
@@ -392,7 +392,7 @@ def grading_html():
 
 <h3>Final Total Evaluation (Week 59, after a 2-week gap)</h3>
 <ul><li><strong>Practical (50%)</strong>: two 3.5 h sessions (Sat + Sun) building and extending a small RPG feature set from a spec.</li>
-<li><strong>Written (35%)</strong>: three 1 h papers (M1–M3, M4–M6, M7–M8 + a design essay).</li>
+<li><strong>Written (35%)</strong>: three 1 h papers: M1–M3 (14 points, the concept-heavy modules weigh most), M4–M6 (11), M7–M8 + a design essay (10).</li>
 <li><strong>Oral defence (15%)</strong>: walk Claude through your capstone code and design decisions.</li></ul>
 
 <h3>Grades and certificate</h3>

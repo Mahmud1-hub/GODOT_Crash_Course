@@ -377,11 +377,11 @@ GAP_2 = dict(kind="gap", title="Gap week 2: spaced review (M5–M8) + mock exam"
 
 FINAL = dict(kind="final", title="FINAL TOTAL EVALUATION (Modules 1–8)",
   big="Everything, end to end: build under time pressure, explain your decisions, defend your code.",
-  concepts=[], stages="Final Total Evaluation", eval_focus="Final Total Evaluation",
-  plan=[("Sat", 210, "EXAM", None, "**Practical, part 1** (3.5 h): build a small RPG feature set from a spec (movement + data-driven items + a dialogue)."),
-        ("Sun", 210, "EXAM", None, "**Practical, part 2** (3.5 h): extend it (turn-based encounter + save/load + juice)."),
-        ("Mon", 60, "EXAM", None, "**Written, part 1**: M1–M3."),
-        ("Tue", 60, "EXAM", None, "**Written, part 2**: M4–M6."),
-        ("Wed", 60, "EXAM", None, "**Written, part 3**: M7–M8 + design essay."),
+  concepts=[], stages="Final Total Evaluation", eval_focus="Final Total Evaluation (practical 50% · written 35% · oral 15%)",
+  plan=[("Sat", 210, "EXAM", None, "**Practical, part 1** (3.5 h, half of the 50% practical): build a small RPG feature set from a spec (movement + data-driven items + a dialogue)."),
+        ("Sun", 210, "EXAM", None, "**Practical, part 2** (3.5 h, half of the 50% practical): extend it (turn-based encounter + save/load + juice)."),
+        ("Mon", 60, "EXAM", None, "**Written, part 1**: M1–M3 (14 of the 35 written points: the concept-heavy modules weigh most)."),
+        ("Tue", 60, "EXAM", None, "**Written, part 2**: M4–M6 (11 of 35)."),
+        ("Wed", 60, "EXAM", None, "**Written, part 3**: M7–M8 + design essay (10 of 35)."),
         ("Thu", 60, "WRITE", None, "Portfolio review (submitted)."),
-        ("Fri", 60, "EXAM", None, "**Oral defence with Claude** (code walkthrough + design Q&A) → final grade and certificate.")])
+        ("Fri", 60, "EXAM", None, "**Oral defence with Claude** (15%: code walkthrough + design Q&A) → final grade and certificate.")])

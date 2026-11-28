@@ -59,7 +59,7 @@ Researched: catalog, homepage, docs ("How challenges work", "Debug test failures
 | **TDD-like**: tests fail first, `git push` runs them, pass/fail in the terminal | **GUT 9.7.1** (chosen: explicit Godot 4.7 support, 0/1 exit codes, pure GDScript). Rimon runs **`check.bat`**, which tests stages 1..current and **auto-unlocks the next stage** (`.course/stage.txt`). **GitHub Actions** (`.github/workflows/stage-tests.yml`) re-runs passed stages on every push as a regression guard, and the current stage is report-only. Data-driven design keeps systems testable |
 | Starter repo with scaffolding; stage 1 = uncomment and push | A **starter project per module** in `Projects/Mnn_*` (GUT, `check.bat`, `stages/*.md`, `tests/`). Tests use helpers in `tests/course_test.gd` so a missing file gives a hint, not a crash. **Every new stage test must be verified against a reference solution (kept in scratch, never committed) AND against the empty starter before release** |
 | "Hints at the right time"; lightly guided independent study | Stage instructions give **spec + concept links + tiered hints** (nudge → approach → near-solution), **not** copy-paste code |
-| Stage gating | **Mastery gate**: pass the stage tests to move on; pass the module final (≥70%) to unlock the next module |
+| Stage gating | **Mastery gate**: pass the stage tests to move on; pass the module final (≥70%, written part ≥50%) to unlock the next module |
 | Debug mode; stdout shown in test logs | Teach the Godot debugger, `print` debugging, and the remote scene tree from Module 1 |
 | Forum and community code | Godot Forum/Discord, plus **Claude code review** of every submitted stage |
 
@@ -182,7 +182,7 @@ Godot install: **Godot 4.7.2 is installed in `Engine/`** (portable, SHA-512 veri
 | **TOTAL** | | | **≈ 59 weeks ≈ 13.5 months ≈ 700 h** |
 
 ### 6.2 Grading (v1, APPROVED 2026-11-28)
-Weekly evaluations **20%** · Module final exams M1–M8 **20%** · Module projects M1–M7 **25%** · M8 Capstone **15%** · Final Total Evaluation **20%**. Mastery gate: ≥70% on each module final plus a passing project to unlock the next module; retakes allowed (rules TBD in the syllabus).
+Weekly evaluations **20%** · Module final exams M1–M8 **20%** · Module projects M1–M7 **25%** · M8 Capstone **15%** · Final Total Evaluation **20%**. Mastery gate: ≥70% on each module final (written part ≥50%) plus a passing project to unlock the next module; retakes allowed (rules TBD in the syllabus).
 **Exam splits (2026-11-29):** module final practical/written by tier: 60/40 M1, M3 (concept) · 65/35 M6 (balanced) · 70/30 M2, M4, M5, M7, M8 (hands-on). Gate also needs ≥ 50% on the written part. Final Total Evaluation 50/35/15 (practical/written/oral). Weekly evals: per-week mix from the week's theory share of study time (≥ 33% → quiz 50/task 30; < 20% → 30/50; else 40/40; process always 20), with overrides in `EVAL_MIX_OVERRIDES`: 13 theory / 15 balanced / 17 hands-on weeks. Exam timetables also differ by tier (hands-on adds a Tue debug-and-extend practical). Net course split ≈ 66% practical, 22% theory, 12% process/oral.
 
 ---
