@@ -182,6 +182,8 @@ RES = {
     "P_borncg": r("Godot 4 Beginners: Learn to make a 3D Platformer (27 lessons)", "BornCG", "Playlist", PL + "PLda3VoSoc_TTp8Ng3C57spnNkOw3Hm_35", "12 h", verdict="OPTIONAL", note="After the course: a gentle full 3D path."),
 
     # ---------------- Tools ----------------
+    "K_gdq_2d": r("Learn 2D Gamedev from Zero with Godot 4 (paid course, early access)", "GDQuest", "Course", "https://school.gdquest.com/products/learn_2d_gamedev_godot_4", "15 of 19 modules, 131 lessons released", cost="Paid (~$84 early access)", year="2026", verdict="OPTIONAL", note="Paid, optional. Targets Godot 4.7. When: M1-M2, only if you want a guided second path. How: one lesson after the week's Primary, never instead of it. Order: after Brackeys and Dodge the Creeps. Checked 2026-11-29 on school.gdquest.com."),
+    "K_gamedevtv_2d": r("Complete Godot 4 2D: Code Your Own 2D Games In Godot 4!", "Kaan Alpar (GameDev.tv)", "Course", "https://www.gamedev.tv/courses/godot-complete-2d", "11.5 h, 83 lectures", cost="Paid (~$29 on sale, $59 list)", verdict="OPTIONAL", note="Paid, optional. Godot 4 (minor version not stated). When: M1, extra small games for practice. How: about 1 h a week after the Primary. Order: after the free Primaries. Checked 2026-11-29."),
     "X_aseprite": r("Aseprite (pixel-art editor)", "Igara Studio", "Tool", "https://www.aseprite.org/", "-", cost="Paid (~$20)", verdict="TOOL", note="Recommended. Industry standard."),
     "X_pixelorama": r("Pixelorama (free pixel-art editor, made in Godot)", "Orama Interactive", "Tool", "https://orama-interactive.itch.io/pixelorama", "-", verdict="TOOL"),
     "X_sfxr": r("jsfxr (retro sound-effect generator)", "-", "Tool", "https://sfxr.me/", "-", verdict="TOOL"),
