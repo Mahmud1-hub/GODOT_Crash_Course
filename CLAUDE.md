@@ -114,6 +114,30 @@ Interview conducted **2026-11-28**.
 
 Godot install status: not on PATH, to be confirmed (setup happens in Module 1, Week 1).
 
+### 6.1 Duration calculation (DRAFT v1, awaiting Rimon's approval)
+
+- **Weekly budget, 12 h:** Sat 3.5 + Sun 3.5 (big builds) + Mon–Thu 4 × 1 (theory, drills, pixel art) + Fri 1 (weekly evaluation).
+- **Module = teaching weeks + 1 exam/project week.**
+
+| Module (draft) | Teach wks | Exam wk | Total |
+|---|---|---|---|
+| M1 Foundations: Godot editor, nodes/scenes, GDScript, game math I, design basics | 5 | 1 | 6 |
+| M2 2D Gameplay Core: movement, physics, collisions, animation, TileMaps, camera, pixel art I | 5 | 1 | 6 |
+| M3 Architecture and Data-Driven Systems: signals, autoloads, custom Resources, composition, state machines, event bus, save/load | 5 | 1 | 6 |
+| M4 RPG Systems I: stats, items, inventory, dialogue, quests, all data-driven | 6 | 1 | 7 |
+| M5 Turn-Based Combat and JRPG: battle loop, party, skills, enemy AI, menus, UI theming | 6 | 1 | 7 |
+| M6 Cozy/Life-Sim and Procedural: time/day-night, farming, crafting, NPC schedules, relationships, procgen | 6 | 1 | 7 |
+| M7 Polish, Tools, and Platforms: juice, shaders, particles, lighting, audio, editor tools/plugins, performance, Android/touch, 3D primer | 5 | 1 | 6 |
+| M8 Capstone and Shipping: cozy-JRPG vertical slice, Steam/itch, store page, marketing, devlogs, portfolio | 7 | 1 | 8 |
+| **Subtotal** | | | **53** |
+| Buffer/catch-up weeks (after M2, M4, M6) | | | 3 |
+| Gap before the Final Total Evaluation | | | 2 |
+| Final Total Evaluation week | | | 1 |
+| **TOTAL** | | | **≈ 59 weeks ≈ 13.5 months ≈ 700 h** |
+
+### 6.2 Grading (DRAFT v1)
+Weekly evaluations **20%** · Module final exams M1–M8 **20%** · Module projects M1–M7 **25%** · M8 Capstone **15%** · Final Total Evaluation **20%**. Mastery gate: ≥70% on each module final plus a passing project to unlock the next module; retakes allowed (rules TBD in the syllabus).
+
 ---
 
 ## 7. Decisions log
