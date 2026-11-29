@@ -20,3 +20,8 @@ The binaries are about 180 MB, which is over GitHub's 100 MB file limit, so `Eng
 
 ## Upgrading
 Godot 4.8 was at RC 1 on 27 Nov 2026. When **4.8-stable** is released, Claude will download it next to this one, test the course projects, and switch over. Keep 4.7.2 until then. Always back up (commit) before opening a project in a newer version.
+
+## Pixel-art editor (local only, not in git)
+- **Pixelorama v1.2.4** (free, MIT; released 2026-11-03), Windows 64-bit portable zip from the official GitHub release (Orama-Interactive/Pixelorama).
+- Installed 2026-11-29 at `Engine/tools/Pixelorama/Pixelorama-Windows-64bit/Pixelorama.exe` (settings stay in the `pixelorama_data` folder next to it, so it's portable). Desktop shortcut: `Pixelorama.lnk`.
+- To reinstall: download `Pixelorama-Windows-64bit.zip` from https://github.com/Orama-Interactive/Pixelorama/releases and unzip it here.
