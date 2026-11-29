@@ -14,7 +14,6 @@
 |---|---|---|---|
 | 🟡 | **Get a pixel-art editor** | Thu 10 Dec (W1) | **Pixelorama** (free, the primary editor: https://pixelorama.org) or **Aseprite** (about $20, paid, optional). Week 1 Thursday uses it. |
 | 🟡 | **Get the 3 recommended books** (decided 2026-11-29: paid is fine) | W2 (Pixel Logic), W4 (Theory of Fun), W20 (Art of Game Design) | Titles and where to buy are in `Book_listings/Books.md`. Have each one by the week it starts. |
-| 🟢 | Try one practice session log | before Sat 5 Dec | Double-click **`Sessions/new_log.bat`** (it creates today's log with date and start time and opens Notepad), write 3 lines, then say "session done". It's a dry run and not counted. |
 | 🟢 | Tell Claude about known busy days or holidays in Dec–Jan | anytime | They'll be marked **E/H** instead of Absent. |
 | 🟢 | Android: Developer Options + USB debugging | Module 7 (W47) | Not needed yet. |
 
@@ -33,7 +32,7 @@
 - 2026-11-29: **GitHub Pages live** (Rimon): hub https://mahmud1-hub.github.io/GODOT_Crash_Course/ plus the schedule and resources pages (checked: HTTP 200)
 - 2026-11-29: Repeated tasks systemized: 9 on-demand skills + scripts (attendance, link audit, new log); registry `AgentHub/SKILLS.md`
 - 2026-11-29: 5-agent system (orchestrator + 4 sub-agents), AgentHub, session boot hook, lean CLAUDE.md
-- 2026-11-29: Rimon **read the syllabus**, **ran `check.bat`** (Stage 1 NOT YET, as expected) and **opened M01 in Godot**
+- 2026-11-29: Rimon **read the syllabus**, **ran `check.bat`** (Stage 1 NOT YET, as expected), **opened M01 in Godot** and did the **practice session log** (not counted)
 - 2026-11-28: **Course v1.0 built**: Syllabus PDF (102 pp), Schedule PDF (30 pp), schedule and resources webpages, 59 week guides, book list, hub page, full 59-week attendance register
 - 2026-11-28: **M01 Harvest Rush starter** with GUT 9.7.1, `check.bat`, stages 1–4 (22 verified tests); GitHub Actions CI green
 - 2026-11-28: All links in your notes reviewed (18 rejected, with reasons on the resources page); 172 resources catalogued
